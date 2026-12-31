@@ -134,8 +134,9 @@ body {
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 32%, rgba(0, 0, 0, 1) 82%, transparent 100%);
 }
 
-/* Subtle Bottom-Corner Warm Gold Diamond Lattice (Edge-Vignetted) */
+/* Subtle Bottom-Corner Warm Gold Diamond Lattice (Mobile Only) */
 .brand-lattice {
+  display: none;
   position: absolute;
   bottom: -24px;
   width: min(42vw, 520px);
@@ -2014,6 +2015,10 @@ footer {
 }
 
 @media (max-width: 760px) {
+  .brand-lattice {
+    display: block;
+  }
+
   html {
     font-size: 16px;
   }
