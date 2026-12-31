@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050403" />
   <title>Story Forte — Personal Branding Agency for Founders</title>
   <meta
     name="description"
@@ -12,12 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Atmospheric Brand Stage: Warm Top-Left Spotlight, Cinema Beams & Edge Lattice -->
+  <div class="brand-stage" aria-hidden="true">
+    <div class="brand-beams"></div>
+    <div class="brand-lattice brand-lattice-left"></div>
+    <div class="brand-lattice brand-lattice-right"></div>
+  </div>
+
   <!-- Sticky Floating Pill Navigation -->
   <div class="nav-shell">
     <header class="nav" id="site-header">
@@ -48,20 +56,23 @@
             <p class="lockup-sub">Personal branding for entrepreneurs and content creators</p>
           </div>
 
-          <h1>Imagine walking into a room where people already know your name and trust your word.</h1>
-          <p class="lede">We find stories only you can tell. We handle the rest.</p>
+          <h1>
+            Imagine walking into a room where people already
+            <span class="brand-underline">know your name</span> and trust your word.
+          </h1>
+          <p class="lede">We find <strong>stories only you can tell.</strong> We handle the rest.</p>
 
           <div class="ctas">
             <a href="#lead-form" class="btn-primary" id="hero-cta-btn">Become a client</a>
             <a href="#how" class="text-link">See how it works <span class="chev" aria-hidden="true">›</span></a>
           </div>
 
-          <p class="micro-proof">Trusted by 50+ entrepreneurs · Limited client slots each month</p>
+          <p class="micro-proof">Trusted by <strong>50+ entrepreneurs</strong> · Limited client slots each month</p>
         </div>
 
         <div class="reels">
           <!-- Reel 1 -->
-          <article class="reel rv" data-reel="0" id="reel-card-1">
+          <article class="reel forte-rim rv" data-reel="0" id="reel-card-1">
             <div class="screen" role="region" aria-label="Founder story reel by Kenji Halim">
               <div class="reel-progress" aria-hidden="true">
                 <div class="reel-progress-bar"></div>
@@ -109,7 +120,7 @@
           </article>
 
           <!-- Reel 2 -->
-          <article class="reel rv" data-reel="1" id="reel-card-2">
+          <article class="reel forte-rim rv" data-reel="1" id="reel-card-2">
             <div class="screen" role="region" aria-label="Founder story reel by Clara Wijaya">
               <div class="reel-progress" aria-hidden="true">
                 <div class="reel-progress-bar"></div>
@@ -163,28 +174,28 @@
     <section id="problem">
       <div class="wrap">
         <div class="problem-head rv">
-          <h2>You've built something worth talking about. Too few people know it.</h2>
+          <h2>You've built something <span class="brand-underline">worth talking about.</span> Too few people know it.</h2>
         </div>
 
         <div class="xy">
           <div class="pair rv">
-            <div class="x">You know a personal brand matters.</div>
+            <div class="x forte-rim">You know a personal brand matters.</div>
             <div class="but">but</div>
             <div class="y">No time, team, or headspace to build one.</div>
           </div>
           <div class="pair rv">
-            <div class="x">You have years of insight.</div>
+            <div class="x forte-rim">You have years of insight.</div>
             <div class="but">but</div>
             <div class="y">No clear sense of what to say on camera.</div>
           </div>
           <div class="pair rv">
-            <div class="x">You've posted before.</div>
+            <div class="x forte-rim">You've posted before.</div>
             <div class="but">but</div>
             <div class="y">It was inconsistent, and then it stopped.</div>
           </div>
         </div>
 
-        <div class="bridge rv">
+        <div class="bridge forte-rim rv">
           <h3>
             None of this requires you to become a content creator. It requires
             <span class="accent-underline">the right team beside you.</span>
@@ -201,14 +212,15 @@
       <div class="wrap">
         <div class="intro rv">
           <p class="eyebrow">The Story Forte Framework™</p>
-          <h2>The strongest personal brands are co-created. Here's how we build yours.</h2>
+          <h2>The strongest personal brands are <span class="brand-underline">co-created.</span> Here's how we build yours.</h2>
           <p class="lede">A strategy, storytelling, and production team built for entrepreneurs.</p>
         </div>
 
         <div class="cycle rv" aria-label="Story Forte three-stage recurring process">
           <div class="node node-1">
             <span class="node-label">Stage 1</span>
-            <div class="circle">
+            <div class="circle forte-rim">
+              <span class="circle-glyph" aria-hidden="true">01</span>
               <h3>Clarity</h3>
               <p>
                 <span class="output-tag">Output</span>
@@ -226,7 +238,8 @@
 
           <div class="node node-2">
             <span class="node-label">Stage 2</span>
-            <div class="circle">
+            <div class="circle forte-rim">
+              <span class="circle-glyph" aria-hidden="true">02</span>
               <h3>Experiment</h3>
               <p>
                 <span class="output-tag">Output</span>
@@ -244,7 +257,8 @@
 
           <div class="node node-3">
             <span class="node-label">Stage 3</span>
-            <div class="circle">
+            <div class="circle forte-rim">
+              <span class="circle-glyph" aria-hidden="true">03</span>
               <h3>Scale</h3>
               <p>
                 <span class="output-tag">Output</span>
@@ -263,15 +277,27 @@
 
         <div class="fn rv">
           <div class="cycle-notes">
-            <p>
-              <strong>Clarity.</strong> We distill your expertise into a clear position: what you stand for, who needs to hear it, and how you say it.
-            </p>
-            <p>
-              <strong>Experiment.</strong> We produce and publish against defined hypotheses to find your content-market fit.
-            </p>
-            <p>
-              <strong>Scale.</strong> We analyse what performs, refine it, and compound it, then the cycle begins again.
-            </p>
+            <article class="pillar-card forte-rim forte-rim-fade">
+              <span class="pillar-letter" aria-hidden="true">C</span>
+              <h3 class="pillar-title">Find Your <strong>Clarity</strong></h3>
+              <p>
+                <strong>Distill</strong> your expertise into a clear position: what you <strong>stand for</strong>, who needs to hear it, and <em>how you say it.</em>
+              </p>
+            </article>
+            <article class="pillar-card forte-rim forte-rim-fade">
+              <span class="pillar-letter" aria-hidden="true">E</span>
+              <h3 class="pillar-title"><em>Test</em> &amp; <strong>Experiment</strong></h3>
+              <p>
+                We <strong>produce and publish</strong> against defined hypotheses to find your <em>content-market fit.</em>
+              </p>
+            </article>
+            <article class="pillar-card forte-rim forte-rim-fade">
+              <span class="pillar-letter" aria-hidden="true">S</span>
+              <h3 class="pillar-title"><strong>Scale</strong> What Works</h3>
+              <p>
+                We analyse what performs, <strong>refine it</strong>, and <em>compound</em> it — then the cycle begins again.
+              </p>
+            </article>
           </div>
         </div>
 
@@ -301,12 +327,12 @@
       <div class="wrap">
         <div class="intro rv">
           <p class="eyebrow">Our Services</p>
-          <h2>Three ways to begin.</h2>
+          <h2>Three ways to <span class="brand-underline">begin.</span></h2>
         </div>
 
         <div class="svs">
           <!-- Tier 1 -->
-          <article class="sv rv">
+          <article class="sv forte-rim rv">
             <span class="sv-tag">One-off</span>
             <h3>Strategy Consultation</h3>
             <p class="sv-sub">A clear direction before you execute.</p>
@@ -336,7 +362,7 @@
           </article>
 
           <!-- Tier 2 -->
-          <article class="sv rv">
+          <article class="sv forte-rim rv">
             <span class="sv-tag">Monthly</span>
             <h3>Content Pack</h3>
             <p class="sv-sub">You shoot and edit. We tell you what to make.</p>
@@ -374,7 +400,7 @@
           </article>
 
           <!-- Tier 3 (Most Complete) -->
-          <article class="sv rec2 rv">
+          <article class="sv rec2 forte-rim rv">
             <span class="sv-tag">Most complete</span>
             <h3>End&#8209;to&#8209;End Management</h3>
             <p class="sv-sub">We handle everything. You show up 3–6 hours a month.</p>
@@ -420,11 +446,11 @@
       <div class="wrap">
         <div class="intro rv">
           <p class="eyebrow">Results</p>
-          <h2>The views were never the goal. These were.</h2>
+          <h2>The views were never the goal. <span class="brand-underline">These were.</span></h2>
         </div>
 
         <div class="rcs">
-          <article class="rc rv">
+          <article class="rc forte-rim rv">
             <div class="rc-media">
               <img src="assets/case-1.jpg" alt="Daniel Tan in a Story Forte founder campaign" />
             </div>
@@ -440,7 +466,7 @@
             </div>
           </article>
 
-          <article class="rc rv">
+          <article class="rc forte-rim rv">
             <div class="rc-media">
               <img src="assets/case-2.jpg" alt="Nadia Kusuma in a Story Forte founder campaign" />
             </div>
@@ -456,7 +482,7 @@
             </div>
           </article>
 
-          <article class="rc rv">
+          <article class="rc forte-rim rv">
             <div class="rc-media">
               <img src="assets/case-3.jpg" alt="Marco Santoso in a Story Forte founder campaign" />
             </div>
@@ -499,10 +525,11 @@
 
         <!-- Testimonials -->
         <div class="tqs">
-          <article class="tq rv">
+          <article class="tq forte-rim rv">
             <div>
+              <span class="tq-mark" aria-hidden="true">“</span>
               <p class="tq-quote">
-                “I used to freeze whenever a camera turned on. With Story Forte, every shoot feels like a real conversation — and the audience actually responds to who I really am.”
+                I used to freeze whenever a camera turned on. With Story Forte, every shoot feels like a real conversation — and the audience actually responds to who I really am.
               </p>
             </div>
             <div class="tq-author">
@@ -514,10 +541,11 @@
             </div>
           </article>
 
-          <article class="tq rv">
+          <article class="tq forte-rim rv">
             <div>
+              <span class="tq-mark" aria-hidden="true">“</span>
               <p class="tq-quote">
-                “No headaches, no scrambling for scripts at midnight. We show up for a few hours each month, the Story Forte team directs everything, and the inbound partnerships speak for themselves.”
+                No headaches, no scrambling for scripts at midnight. We show up for a few hours each month, the Story Forte team directs everything, and the inbound partnerships speak for themselves.
               </p>
             </div>
             <div class="tq-author">
@@ -529,10 +557,11 @@
             </div>
           </article>
 
-          <article class="tq rv">
+          <article class="tq forte-rim rv">
             <div>
+              <span class="tq-mark" aria-hidden="true">“</span>
               <p class="tq-quote">
-                “So far so good — the team is genuinely supportive for someone doing personal branding on camera for the very first time. Thoughtful direction from strategy to final cut.”
+                So far so good — the team is genuinely supportive for someone doing personal branding on camera for the very first time. Thoughtful direction from strategy to final cut.
               </p>
               <p class="tq-translation">
                 Built around our voice, never forced into generic creator templates.
@@ -561,12 +590,12 @@
           <!-- Left Column: Copy + FAQ + Instagram -->
           <div class="apply-copy rv">
             <p class="eyebrow">Become a client</p>
-            <h2>Your story has waited long enough.</h2>
+            <h2>Your story has <span class="brand-underline">waited long enough.</span></h2>
             <p>
               Story Forte takes on a limited number of clients each month. We review every registration within one working day, and if we're a fit, we'll reach out on WhatsApp to arrange an introductory call.
             </p>
 
-            <div class="faqp" id="faq">
+            <div class="faqp forte-rim" id="faq">
               <details>
                 <summary>
                   <span>How much of my time does this take?</span>
@@ -615,7 +644,7 @@
           </div>
 
           <!-- Right Column: Client Registration Form -->
-          <div id="lead-form" class="rv">
+          <div id="lead-form" class="forte-rim rv">
             <form id="registration-form" novalidate>
               <h3>Client registration</h3>
               <div class="form-stack">
