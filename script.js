@@ -517,4 +517,117 @@
       }, startDelay);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     9. FORTE 100K Method: Interactive F·O·R·T·E Rail, Spotlight & Cinema Wave
+     ------------------------------------------------------------------------ */
+  const forteSection = document.getElementById("how");
+  const forteGrid = document.getElementById("forte-grid");
+  const forteRailFill = document.getElementById("forte-rail-fill");
+
+  if (forteSection && forteGrid) {
+    const pillars = Array.from(forteGrid.querySelectorAll(".forte-pillar"));
+    const steps = Array.from(forteSection.querySelectorAll(".forte-step"));
+    const glowStops = ["14%", "32%", "50%", "68%", "86%"];
+    let activeIdx = 0;
+    let isInteracting = false;
+    let isSectionVisible = false;
+    let cycleTimer = null;
+
+    function setActiveForte(idx) {
+      activeIdx = ((idx % pillars.length) + pillars.length) % pillars.length;
+
+      pillars.forEach((card, i) => {
+        card.classList.toggle("is-active", i === activeIdx);
+      });
+
+      steps.forEach((btn, i) => {
+        const active = i === activeIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      if (forteRailFill && pillars.length > 1) {
+        const ratio = activeIdx / (pillars.length - 1);
+        forteRailFill.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      }
+
+      forteSection.style.setProperty("--glow-x", glowStops[activeIdx] || "50%");
+    }
+
+    function stopAutoWave() {
+      if (cycleTimer) {
+        window.clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    function startAutoWave() {
+      if (prefersReducedMotion || isInteracting || !isSectionVisible || cycleTimer) return;
+      cycleTimer = window.setInterval(() => {
+        if (!isInteracting && isSectionVisible) {
+          setActiveForte(activeIdx + 1);
+        }
+      }, 2800);
+    }
+
+    pillars.forEach((card, i) => {
+      card.addEventListener("mouseenter", () => {
+        isInteracting = true;
+        stopAutoWave();
+        forteGrid.classList.add("has-hover");
+        setActiveForte(i);
+      });
+      card.addEventListener("focus", () => {
+        isInteracting = true;
+        stopAutoWave();
+        setActiveForte(i);
+      });
+      card.addEventListener("click", () => {
+        setActiveForte(i);
+      });
+    });
+
+    forteGrid.addEventListener("mouseleave", () => {
+      isInteracting = false;
+      forteGrid.classList.remove("has-hover");
+      startAutoWave();
+    });
+
+    steps.forEach((btn, i) => {
+      btn.addEventListener("mouseenter", () => {
+        isInteracting = true;
+        stopAutoWave();
+        setActiveForte(i);
+      });
+      btn.addEventListener("click", () => {
+        setActiveForte(i);
+      });
+    });
+
+    const forteRail = forteSection.querySelector(".forte-rail");
+    if (forteRail) {
+      forteRail.addEventListener("mouseleave", () => {
+        isInteracting = false;
+        startAutoWave();
+      });
+    }
+
+    setActiveForte(0);
+
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const forteObs = new IntersectionObserver(
+        (entries) => {
+          isSectionVisible = entries[0].isIntersecting;
+          if (isSectionVisible) {
+            startAutoWave();
+          } else {
+            stopAutoWave();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      forteObs.observe(forteSection);
+    }
+  }
 })();

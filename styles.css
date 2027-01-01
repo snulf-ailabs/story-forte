@@ -1723,208 +1723,372 @@ section {
 }
 
 /* ==========================================================================
-   Section 3: The Story Forte Framework (3-Node Cycle + FORTE Gold-Fade Pillars)
+   Section 3: The FORTE 100K Method (5-Pillar Interactive Cinema Stage)
    ========================================================================== */
-.cycle {
+.forte-method {
   position: relative;
-  margin-top: clamp(48px, 6vw, 72px);
-  max-width: 720px;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  justify-items: center;
-  row-gap: clamp(28px, 4.5vw, 48px);
-  column-gap: clamp(18px, 5vw, 64px);
+  overflow-x: clip;
 }
 
-.node {
+/* Dynamic Overhead Studio Gold Glow that tracks the active F·O·R·T·E pillar */
+.forte-method-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 48% 42% at var(--glow-x, 18%) 56%,
+    rgba(244, 200, 106, 0.14) 0%,
+    rgba(196, 148, 66, 0.055) 44%,
+    transparent 74%
+  );
+  transition: background-position 0.55s var(--ease-out);
+}
+
+.forte-method .wrap {
+  position: relative;
+}
+
+.forte-head {
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.forte-head-copy {
+  max-width: 680px;
+}
+
+.forte-brand-row {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  position: relative;
-  z-index: 2;
+  margin-bottom: 18px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 13, 8, 0.72);
+  border: 1px solid rgba(244, 200, 106, 0.24);
+  box-shadow: inset 0 1px 0 rgba(251, 226, 164, 0.22);
 }
 
-.node-1 { grid-column: 1; grid-row: 1; }
-.node-2 { grid-column: 2; grid-row: 1; }
-.node-3 { grid-column: 1 / -1; grid-row: 2; }
+.forte-brand-row img {
+  height: 15px;
+  width: auto;
+  object-fit: contain;
+}
 
-.node-label {
-  font-size: 12.5px;
+.forte-brand-tag {
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.circle {
-  width: clamp(214px, 24.5vw, 272px);
-  height: clamp(214px, 24.5vw, 272px);
-  border-radius: 50%;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  background: var(--card-surface-elevated);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow:
-    inset 0 1px 0 rgba(251, 226, 164, 0.56),
-    inset 0 28px 46px -14px rgba(226, 178, 88, 0.38),
-    0 24px 58px rgba(0, 0, 0, 0.74);
-  transition: transform 0.4s var(--ease-out), box-shadow 0.35s ease;
-}
-
-.circle:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 238, 188, 0.76),
-    inset 0 32px 54px -14px rgba(244, 200, 106, 0.48),
-    0 28px 66px rgba(0, 0, 0, 0.80);
-}
-
-.circle-glyph {
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--gold);
-}
-
-.circle h3 {
-  font-size: clamp(21px, 2.2vw, 27px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-}
-
-.circle p {
-  font-size: clamp(12.5px, 1.15vw, 14.5px);
-  line-height: 1.38;
-  color: var(--fg-soft);
-  max-width: 19ch;
-}
-
-.circle .output-tag {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--gold);
-  opacity: 0.85;
-  margin-bottom: 3px;
-}
-
-.arrow {
-  position: absolute;
-  z-index: 1;
-  color: var(--gold);
-  opacity: 0.86;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.a12 {
-  top: 26%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.a23 {
-  top: 63%;
-  right: 21%;
-  transform: translate(50%, -50%);
-}
-
-.a31 {
-  top: 63%;
-  left: 21%;
-  transform: translate(-50%, -50%);
-}
-
-/* Signature FORTE Gold-Fade Pillar Cards below Cycle */
-.fn {
-  margin-top: clamp(46px, 5.5vw, 68px);
-}
-
-.cycle-notes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.pillar-card {
-  padding: 30px 26px 34px;
-  border-radius: 20px;
-  background: var(--card-surface-fade);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow:
-    inset 0 1px 0 rgba(251, 226, 164, 0.56),
-    inset 0 26px 46px -14px rgba(218, 170, 82, 0.36);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  transition: transform 0.35s var(--ease-out);
-}
-
-.pillar-card:hover {
-  transform: translateY(-4px);
-}
-
-.pillar-letter {
-  font-size: clamp(38px, 4.2vw, 52px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--gold);
 }
 
-.pillar-title {
-  font-size: 21px;
+.forte-head h2 {
+  font-size: clamp(32px, 4.4vw, 56px);
   font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
   color: #ffffff;
-}
-
-.pillar-title strong {
-  font-weight: 700;
-}
-
-.pillar-card p {
-  font-size: 14.5px;
-  line-height: 1.52;
-  color: var(--fg-soft);
-  max-width: 31ch;
   text-wrap: balance;
 }
 
-.pillar-card p strong {
+.forte-underline {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: #ffffff;
+  padding-bottom: 6px;
+}
+
+.forte-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.96) 35%,
+    var(--gold-bright) 50%,
+    rgba(255, 255, 255, 0.96) 65%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  background-size: 240% 100%;
+  box-shadow: 0 0 16px rgba(244, 200, 106, 0.42);
+  animation: underlineShimmer 5.5s ease-in-out infinite;
+}
+
+.forte-colon {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.forte-head .lede {
+  margin-top: 16px;
+  font-size: clamp(15px, 1.45vw, 17.5px);
+  color: var(--fg-soft);
+  max-width: 52ch;
+}
+
+/* Interactive F·O·R·T·E Sequence Rail */
+.forte-rail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(22, 17, 10, 0.86) 0%, rgba(10, 8, 6, 0.90) 100%);
+  border: 1px solid rgba(232, 190, 110, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 226, 164, 0.26),
+    0 12px 32px rgba(0, 0, 0, 0.56);
+}
+
+.forte-rail-line {
+  position: absolute;
+  z-index: 0;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: rgba(244, 200, 106, 0.16);
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.forte-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-mid) 0%, var(--gold-bright) 100%);
+  box-shadow: 0 0 10px rgba(244, 200, 106, 0.7);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.forte-step {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 200, 106, 0.24);
+  background-color: #0b0906;
+  color: rgba(255, 250, 240, 0.68);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease,
+    color 0.28s ease;
+}
+
+.forte-step .fs-num {
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-muted);
+}
+
+.forte-step .fs-letter {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.forte-step:hover,
+.forte-step.is-active {
+  border-color: rgba(251, 226, 164, 0.74);
+  background-color: #1c150a;
+  background-image: linear-gradient(180deg, #352711 0%, #171108 100%);
+  color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.45),
+    0 0 18px rgba(244, 200, 106, 0.28);
+  transform: translateY(-1px);
+}
+
+.forte-step.is-active .fs-num {
+  color: var(--gold-bright);
+}
+
+/* 5-Pillar Signature Top-Lit Fading Gold-Aura Grid */
+.forte-grid {
+  margin-top: clamp(38px, 4.5vw, 54px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.45vw, 18px);
+  align-items: stretch;
+}
+
+.forte-pillar {
+  position: relative;
+  min-height: clamp(296px, 28vw, 354px);
+  padding: clamp(26px, 2.7vw, 36px) clamp(12px, 1.35vw, 20px) clamp(30px, 3vw, 42px);
+  border-radius: 22px 22px 16px 16px;
+  background:
+    radial-gradient(135% 58% at 50% 0%, rgba(226, 178, 92, 0.38) 0%, rgba(164, 120, 48, 0.14) 44%, rgba(5, 4, 3, 0.02) 88%),
+    linear-gradient(180deg, rgba(196, 148, 66, 0.16) 0%, rgba(14, 11, 7, 0.72) 56%, rgba(5, 4, 3, 0) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 226, 164, 0.68),
+    inset 0 28px 50px -14px rgba(224, 176, 86, 0.42);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.38s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+  transition-delay: var(--stagger, 0ms);
+}
+
+.forte-pillar.rv-in {
+  transition-delay: 0ms;
+}
+
+/* Soft Cinema Focus: dim siblings gently while hovering one pillar */
+.forte-grid.has-hover .forte-pillar:not(.is-active) {
+  opacity: 0.68;
+  transform: scale(0.985);
+}
+
+.forte-pillar.is-active {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 244, 206, 0.90),
+    inset 0 38px 68px -14px rgba(244, 200, 106, 0.56),
+    0 24px 54px -18px rgba(0, 0, 0, 0.85),
+    0 -6px 32px -12px rgba(244, 200, 106, 0.28);
+  transform: translateY(-8px) scale(1.015);
+  z-index: 2;
+}
+
+.forte-pillar:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.fp-index {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(251, 226, 164, 0.42);
+  transition: color 0.3s ease;
+}
+
+.forte-pillar.is-active .fp-index {
+  color: var(--gold-bright);
+}
+
+.fp-letter {
+  font-size: clamp(44px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+  margin-top: 6px;
+  margin-bottom: clamp(14px, 1.5vw, 18px);
+  text-shadow: 0 0 24px rgba(244, 200, 106, 0.18);
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease,
+    transform 0.35s var(--ease-out);
+}
+
+.forte-pillar.is-active .fp-letter {
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 28px rgba(244, 200, 106, 0.52),
+    0 0 56px rgba(244, 200, 106, 0.22);
+  transform: scale(1.06);
+}
+
+.fp-title {
+  font-size: clamp(15.5px, 1.52vw, 20.5px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.fp-title strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fp-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.fp-rule {
+  width: 24px;
+  height: 1.5px;
+  border-radius: 999px;
+  margin-block: clamp(14px, 1.5vw, 18px);
+  background: linear-gradient(90deg, transparent, rgba(244, 200, 106, 0.55), transparent);
+  transition: width 0.38s var(--ease-out), background 0.38s ease;
+}
+
+.forte-pillar.is-active .fp-rule {
+  width: 48px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.fp-desc {
+  font-size: clamp(11.5px, 1.04vw, 13.5px);
+  line-height: 1.48;
+  color: var(--fg-soft);
+  max-width: 22ch;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.fp-desc strong {
   color: #ffffff;
   font-weight: 600;
 }
 
-.pillar-card p em {
+.fp-desc em {
   color: #ffffff;
   font-style: italic;
 }
 
 .principles {
-  margin-top: 38px;
+  margin-top: clamp(32px, 3.8vw, 46px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px 28px;
+  gap: 12px 16px;
   list-style: none;
   padding: 0;
 }
@@ -1933,9 +2097,19 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(14, 11, 7, 0.68);
+  border: 1px solid rgba(244, 200, 106, 0.18);
+  font-size: 13.5px;
   font-weight: 500;
   color: rgba(255, 250, 240, 0.90);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.principles li:hover {
+  border-color: rgba(244, 200, 106, 0.42);
+  transform: translateY(-1px);
 }
 
 .principles svg {
@@ -2727,6 +2901,7 @@ footer {
   .rv,
   .hero-enter,
   .hero h1 .brand-underline::after,
+  .forte-underline::after,
   .founders-halo,
   .fk-badge::after {
     opacity: 1;
@@ -2756,8 +2931,7 @@ footer {
 @media (max-width: 860px) {
   .svs,
   .rcs,
-  .tqs,
-  .cycle-notes {
+  .tqs {
     grid-template-columns: 1fr;
   }
 
@@ -2933,49 +3107,97 @@ footer {
   .lm-dot { font-size: 16px; }
   .lm-thin { font-size: 17px; }
 
-  /* Roomier Mobile Framework Cycle */
-  .cycle {
-    column-gap: 26px;
-    row-gap: 26px;
+  /* Crisp Mobile FORTE 100K Method Layout */
+  .forte-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
 
-  .circle {
-    width: clamp(132px, 38vw, 152px);
-    height: clamp(132px, 38vw, 152px);
-    padding: 14px 12px;
-    gap: 3px;
+  .forte-head h2 {
+    font-size: clamp(30px, 8.2vw, 40px);
   }
 
-  .circle-glyph {
-    font-size: 18px;
+  .forte-rail {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 10px;
   }
 
-  .circle h3 {
-    font-size: 16px;
+  .forte-step {
+    width: 40px;
+    height: 40px;
   }
 
-  .circle p {
-    font-size: 10px;
-    line-height: 1.28;
-    max-width: 17ch;
+  .forte-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 26px;
   }
 
-  .circle .output-tag {
-    font-size: 8.5px;
-    margin-bottom: 2px;
+  .forte-pillar {
+    min-height: auto;
+    padding: 22px 20px 22px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: center;
+    text-align: left;
   }
 
-  .arrow svg {
-    width: 17px;
-    height: 17px;
+  .forte-pillar.is-active {
+    transform: translateY(-2px);
   }
 
-  .a23 {
-    right: 14%;
+  .forte-grid.has-hover .forte-pillar:not(.is-active) {
+    opacity: 1;
+    transform: none;
   }
 
-  .a31 {
-    left: 14%;
+  .fp-letter {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    font-size: 46px;
+    margin: 0;
+    text-align: center;
+    align-self: center;
+  }
+
+  .fp-title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 19px;
+    line-height: 1.2;
+    padding-right: 26px;
+  }
+
+  .fp-title br {
+    display: none;
+  }
+
+  .fp-rule {
+    display: none;
+  }
+
+  .fp-desc {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13.5px;
+    max-width: none;
+    text-wrap: pretty;
+  }
+
+  .principles {
+    gap: 10px;
+  }
+
+  .principles li {
+    font-size: 13px;
+    padding: 7px 14px;
   }
 
   .row2 {
