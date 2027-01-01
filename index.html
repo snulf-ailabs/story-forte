@@ -37,6 +37,7 @@
         <span class="brand-wordmark">Story Forte<sup>®</sup></span>
       </a>
       <nav aria-label="Sections" id="desktop-nav">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
         <a href="#how">FORTE 100k Method</a>
         <a href="#engagements">Our Services</a>
         <a href="#proof">Results</a>
@@ -71,6 +72,7 @@
   <main>
     <!-- Section 1: Editorial Split-Stage Hero & Interactive Vertical Founder Reels -->
     <section id="top" class="hero">
+      <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-stage">
           <div class="hero-copy">
@@ -107,6 +109,7 @@
 
           <!-- Desktop Founders Showcase (Priska Dyra & Eric W. Tjokrorahardjo) -->
           <div class="hero-founders hero-enter" style="--delay: 160ms">
+            <div class="founders-halo" aria-hidden="true"></div>
             <div class="founders-kicker" aria-label="Meet Your Storytelling Partner">
               <span class="fk-line">MEET YOUR</span>
               <span class="fk-line fk-main">
@@ -118,30 +121,36 @@
               <img
                 src="assets/founders-cutout.png"
                 alt="Priska Dyra and Eric W. Tjokrorahardjo, Founders of Story Forte"
-                width="538"
-                height="372"
+                width="1204"
+                height="832"
               />
-              <span class="founder-tag founder-tag--left">Priska Dyra</span>
-              <span class="founder-tag founder-tag--right">Eric W. Tjokrorahardjo</span>
+              <span class="founder-tag founder-tag--left" data-founder="left">
+                <span class="founder-name">Priska Dyra</span>
+                <span class="founder-role" aria-hidden="true">· Founder</span>
+              </span>
+              <span class="founder-tag founder-tag--right" data-founder="right">
+                <span class="founder-name">Eric W. Tjokrorahardjo</span>
+                <span class="founder-role" aria-hidden="true">· Founder</span>
+              </span>
             </div>
           </div>
 
           <!-- Illuminated 4-Metric Gold-Halo Banner -->
-          <div class="hero-stats hero-enter" style="--delay: 310ms" aria-label="Story Forte track record">
+          <div class="hero-stats hero-enter" id="hero-stats" style="--delay: 310ms" aria-label="Story Forte track record">
             <div class="hero-stat">
-              <strong>100+</strong>
+              <strong data-count="100" data-suffix="+">100+</strong>
               <span>Personal Brand</span>
             </div>
             <div class="hero-stat">
-              <strong>20</strong>
+              <strong data-count="20">20</strong>
               <span>Industry Partners</span>
             </div>
             <div class="hero-stat">
-              <strong>30</strong>
+              <strong data-count="30">30</strong>
               <span>Videos per Batch</span>
             </div>
             <div class="hero-stat">
-              <strong>100%</strong>
+              <strong data-count="100" data-suffix="%">100%</strong>
               <span>Winning Content<br />Success Rate</span>
             </div>
           </div>

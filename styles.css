@@ -536,6 +536,7 @@ section {
 }
 
 .nav {
+  position: relative;
   max-width: 980px;
   min-height: 58px;
   margin-inline: auto;
@@ -555,10 +556,28 @@ section {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.nav::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 226, 164, 0.62) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.78;
+}
+
 .nav.is-scrolled {
-  border-color: rgba(244, 200, 106, 0.34);
+  border-color: rgba(244, 200, 106, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(251, 226, 164, 0.36),
+    inset 0 1px 0 rgba(251, 226, 164, 0.38),
     0 20px 50px rgba(0, 0, 0, 0.80);
 }
 
@@ -568,6 +587,11 @@ section {
   gap: 11px;
   color: #ffffff;
   flex-shrink: 0;
+  transition: filter 0.25s ease;
+}
+
+.brand-mark:hover {
+  filter: drop-shadow(0 0 12px rgba(244, 200, 106, 0.36));
 }
 
 .brand-mark img {
@@ -591,25 +615,54 @@ section {
 }
 
 .nav nav {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 6px;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 34px;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(244, 200, 106, 0.16) 0%, rgba(186, 138, 52, 0.08) 100%);
+  border: 1px solid rgba(244, 200, 106, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 226, 164, 0.34),
+    0 6px 18px rgba(244, 200, 106, 0.12);
+  transform: translate3d(0, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.38s var(--ease-out),
+    width 0.38s var(--ease-out),
+    opacity 0.24s ease;
+}
+
+.nav-indicator.is-visible {
+  opacity: 1;
 }
 
 .nav nav a {
   position: relative;
+  z-index: 1;
   font-size: 14.5px;
   font-weight: 500;
   color: rgba(255, 250, 240, 0.74);
-  padding-block: 4px;
-  transition: color 0.2s ease;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.22s ease;
 }
 
 .nav nav a::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -2px;
+  bottom: 2px;
   width: 0;
   height: 1.5px;
   border-radius: 999px;
@@ -625,7 +678,7 @@ section {
 }
 
 .nav nav a.is-active::after {
-  width: 18px;
+  width: 16px;
 }
 
 .nav-actions {
@@ -739,11 +792,33 @@ section {
    Section 1: Desktop Split-Stage Hero (Header.png) & Illuminated 4-Metric Banner
    ========================================================================== */
 .hero {
+  position: relative;
+  overflow-x: clip;
   padding-top: clamp(24px, 3vw, 40px);
   padding-bottom: clamp(64px, 7.6vw, 108px);
 }
 
+/* Desktop Cursor-Reactive Cinema Softbox Light */
+.hero-spotlight {
+  position: absolute;
+  inset: -40px 0 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    560px circle at var(--hx, 66%) var(--hy, 42%),
+    rgba(244, 200, 106, 0.14) 0%,
+    rgba(196, 148, 66, 0.055) 38%,
+    transparent 72%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.hero.is-lit .hero-spotlight {
+  opacity: 1;
+}
+
 .hero .wrap {
+  position: relative;
   max-width: 1004px; /* 960px exact inner stage matching Header.png */
 }
 
@@ -833,7 +908,7 @@ section {
   width: 18px;
   height: 1px;
   flex-shrink: 0;
-  background: rgba(244, 200, 106, 0.36);
+  background: linear-gradient(90deg, rgba(244, 200, 106, 0.16) 0%, var(--gold) 100%);
 }
 
 .hero h1 {
@@ -852,12 +927,56 @@ section {
 }
 
 .hero h1 .brand-underline {
+  position: relative;
+  display: inline-block;
   white-space: nowrap;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.92);
-  text-decoration-thickness: 2.5px;
-  text-underline-offset: 6px;
+  text-decoration: none;
+  padding-bottom: 5px;
+}
+
+.hero h1 .brand-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.96) 35%,
+    var(--gold-bright) 50%,
+    rgba(255, 255, 255, 0.96) 65%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  background-size: 240% 100%;
+  box-shadow: 0 0 14px rgba(244, 200, 106, 0.36);
+  animation:
+    underlineReveal 0.9s var(--ease-out) 0.38s both,
+    underlineShimmer 5.5s ease-in-out 1.4s infinite;
+  transform-origin: left center;
+}
+
+@keyframes underlineReveal {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes underlineShimmer {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
 }
 
 .hero-copy .lede {
@@ -887,6 +1006,18 @@ section {
   min-height: 44px;
   padding: 0 clamp(18px, 2.2vw, 24px);
   font-size: 14px;
+  will-change: transform;
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.28s ease,
+    filter 0.25s ease;
+}
+
+.hero .ctas .btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.85),
+    0 12px 34px rgba(244, 200, 106, 0.34),
+    0 0 0 1px rgba(251, 226, 164, 0.45);
 }
 
 .hero .ctas .text-link {
@@ -894,7 +1025,7 @@ section {
   padding-bottom: 3px;
 }
 
-/* Desktop Right Column: Seamless Founders Portrait + Badge + Nameplates */
+/* Desktop Right Column: Seamless Founders Portrait + Studio Backlight + Parallax */
 .hero-founders {
   position: relative;
   width: 100%;
@@ -906,7 +1037,44 @@ section {
   padding-top: 6px;
 }
 
+/* Warm Breathing Studio Rim Backlight behind Founders (blends via portrait lighten) */
+.founders-halo {
+  position: absolute;
+  left: 4%;
+  right: 2%;
+  bottom: 4%;
+  top: 12%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 66% 58% at var(--halo-x, 52%) var(--halo-y, 50%),
+    rgba(244, 200, 106, 0.20) 0%,
+    rgba(196, 148, 66, 0.085) 42%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  animation: studioBreath 7.5s ease-in-out infinite;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+@keyframes studioBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.hero-founders.is-focused .founders-halo {
+  opacity: 1;
+  filter: blur(14px);
+}
+
 .founders-kicker {
+  position: relative;
   margin-left: 27%;
   margin-bottom: 16px;
   display: flex;
@@ -914,6 +1082,8 @@ section {
   align-items: flex-start;
   line-height: 0.96;
   user-select: none;
+  transform: translate3d(var(--kx, 0px), var(--ky, 0px), 0);
+  transition: transform 0.2s ease-out;
 }
 
 .fk-line {
@@ -937,15 +1107,51 @@ section {
   bottom: -10px;
   padding: 2.5px 7px;
   border-radius: 4px;
-  background: linear-gradient(180deg, rgba(196, 152, 62, 0.94) 0%, rgba(138, 102, 34, 0.96) 100%);
-  border: 1px solid rgba(251, 226, 164, 0.72);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(206, 160, 68, 0.96) 0%, rgba(138, 102, 34, 0.98) 100%);
+  border: 1px solid rgba(251, 226, 164, 0.78);
   color: #ffffff;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
-  transform: rotate(-7deg);
-  box-shadow: 0 4px 16px rgba(244, 200, 106, 0.28);
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) rotate(-7deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.55),
+    0 4px 16px rgba(244, 200, 106, 0.32);
+  transition: transform 0.2s ease-out;
+}
+
+.fk-badge::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -80%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 238, 0.65) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  animation: badgeGlint 5.2s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes badgeGlint {
+  0%, 72%, 100% {
+    left: -80%;
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  92% {
+    left: 140%;
+    opacity: 0;
+  }
 }
 
 .founders-portrait {
@@ -971,9 +1177,9 @@ section {
   gap: 6px;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(6, 5, 4, 0.74);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(6, 5, 4, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(244, 200, 106, 0.28);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   color: rgba(255, 250, 240, 0.94);
@@ -982,7 +1188,12 @@ section {
   letter-spacing: 0.01em;
   line-height: 1.2;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: default;
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    transform 0.28s var(--ease-out);
 }
 
 .founder-tag::before {
@@ -993,6 +1204,41 @@ section {
   background: var(--gold);
   box-shadow: 0 0 6px rgba(244, 200, 106, 0.7);
   flex-shrink: 0;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.founder-role {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: var(--gold-bright);
+  font-weight: 500;
+  margin-left: -4px;
+  transition:
+    max-width 0.24s var(--ease-out),
+    opacity 0.2s ease,
+    margin-left 0.24s var(--ease-out);
+}
+
+.founder-tag:hover {
+  background: rgba(14, 11, 7, 0.90);
+  border-color: rgba(244, 200, 106, 0.66);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.58),
+    0 0 18px rgba(244, 200, 106, 0.22);
+  transform: translateY(-2px);
+}
+
+.founder-tag:hover::before {
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(251, 226, 164, 0.95);
+}
+
+.founder-tag:hover .founder-role {
+  max-width: 96px;
+  opacity: 1;
+  margin-left: 1px;
 }
 
 .founder-tag--left {
@@ -1005,6 +1251,8 @@ section {
 
 /* Illuminated 4-Metric Gold-Halo Banner */
 .hero-stats {
+  position: relative;
+  overflow: hidden;
   grid-column: 1 / -1;
   width: 100%;
   margin-top: 0;
@@ -1023,14 +1271,62 @@ section {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
   gap: clamp(18px, 3vw, 38px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Interactive Cursor Spotlight Inside the 4-Metric Banner */
+.hero-stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(244, 200, 106, 0.16) 0%,
+    rgba(212, 164, 78, 0.06) 44%,
+    transparent 74%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.hero-stats:hover::before {
+  opacity: 1;
+}
+
+.hero-stats:hover {
+  border-color: rgba(244, 200, 106, 0.70);
 }
 
 .hero-stat {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   gap: 6px;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.hero-stat + .hero-stat::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(18px, 3vw, 38px) * -0.5);
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(244, 200, 106, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hero-stat:hover {
+  transform: translateY(-2px);
 }
 
 .hero-stat strong {
@@ -1038,7 +1334,14 @@ section {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.04;
+  font-variant-numeric: tabular-nums;
   color: var(--gold);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.hero-stat:hover strong {
+  color: var(--gold-bright);
+  text-shadow: 0 0 22px rgba(244, 200, 106, 0.42);
 }
 
 .hero-stat span {
@@ -2422,12 +2725,18 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv,
-  .hero-enter {
+  .hero-enter,
+  .hero h1 .brand-underline::after,
+  .founders-halo,
+  .fk-badge::after {
     opacity: 1;
     filter: none;
     transform: none;
     transition: none;
     animation: none;
+  }
+  .fk-badge::after {
+    display: none;
   }
 }
 
@@ -2559,6 +2868,7 @@ footer {
     justify-content: center;
   }
 
+  .hero-spotlight,
   .hero-founders {
     display: none;
   }
@@ -2567,6 +2877,10 @@ footer {
     margin-top: 4px;
     padding: 24px 24px;
     gap: 20px;
+  }
+
+  .hero-stat + .hero-stat::before {
+    display: none;
   }
 
   h2 {

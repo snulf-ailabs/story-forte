@@ -92,6 +92,10 @@
           link.removeAttribute("aria-current");
         }
       });
+
+      if (typeof syncNavIndicator === "function") {
+        syncNavIndicator(activeItem ? activeItem.link : null);
+      }
     }
   }
 
@@ -105,7 +109,6 @@
     },
     { passive: true }
   );
-  updateScrollUI();
 
   /* ------------------------------------------------------------------------
      3. Mobile Frosted Glass Navigation Drawer
@@ -305,6 +308,213 @@
         );
         heroObs.observe(heroCta);
       }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Desktop Header WOW Features:
+        - Gliding Gold Pill Nav Indicator
+        - Cursor-Reactive Cinema Softbox Spotlight & Founders Depth Parallax
+        - Magnetic Hero CTA & Founder Hover Halo Focus
+        - Animated Metric Count-Up & Interactive 4-Metric Banner Spotlight
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 8a. Gliding Gold Pill Indicator on Desktop Navbar
+  const desktopNav = document.getElementById("desktop-nav");
+  const navIndicator = document.getElementById("nav-indicator");
+  let activeNavLink = null;
+  let hoveredNavLink = null;
+
+  function moveNavIndicator(link) {
+    if (!navIndicator || !desktopNav) return;
+    if (!link || desktopNav.offsetParent === null) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
+    const left = link.offsetLeft;
+    const width = link.offsetWidth;
+    navIndicator.style.width = width + "px";
+    navIndicator.style.transform = "translate3d(" + left + "px, -50%, 0)";
+    navIndicator.classList.add("is-visible");
+  }
+
+  function syncNavIndicator(activeLink) {
+    activeNavLink = activeLink;
+    if (!hoveredNavLink) {
+      moveNavIndicator(activeNavLink);
+    }
+  }
+
+  if (desktopNav && navIndicator) {
+    desktopNavLinks.forEach((link) => {
+      link.addEventListener("mouseenter", () => {
+        hoveredNavLink = link;
+        moveNavIndicator(link);
+      });
+      link.addEventListener("focus", () => {
+        hoveredNavLink = link;
+        moveNavIndicator(link);
+      });
+    });
+
+    desktopNav.addEventListener("mouseleave", () => {
+      hoveredNavLink = null;
+      moveNavIndicator(activeNavLink);
+    });
+
+    desktopNav.addEventListener("focusout", (e) => {
+      if (!desktopNav.contains(e.relatedTarget)) {
+        hoveredNavLink = null;
+        moveNavIndicator(activeNavLink);
+      }
+    });
+
+    window.addEventListener(
+      "resize",
+      () => moveNavIndicator(hoveredNavLink || activeNavLink),
+      { passive: true }
+    );
+  }
+
+  // Trigger initial scrollspy + nav indicator sync now that syncNavIndicator is defined
+  updateScrollUI();
+
+  // 8b. Cursor-Reactive Cinema Spotlight, Depth Parallax & Magnetic CTA (Desktop Fine Pointer)
+  const heroSection = document.getElementById("top");
+  const heroFounders = heroSection ? heroSection.querySelector(".hero-founders") : null;
+  const heroStats = document.getElementById("hero-stats");
+
+  if (finePointer && heroSection) {
+    let targetX = 0.66;
+    let targetY = 0.42;
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafId = null;
+
+    function animateHeroLight() {
+      currentX += (targetX - currentX) * 0.11;
+      currentY += (targetY - currentY) * 0.11;
+
+      heroSection.style.setProperty("--hx", (currentX * 100).toFixed(2) + "%");
+      heroSection.style.setProperty("--hy", (currentY * 100).toFixed(2) + "%");
+
+      if (heroFounders) {
+        const dx = currentX - 0.5;
+        const dy = currentY - 0.5;
+        heroFounders.style.setProperty("--kx", (dx * 10).toFixed(2) + "px");
+        heroFounders.style.setProperty("--ky", (dy * 7).toFixed(2) + "px");
+        heroFounders.style.setProperty("--bx", (dx * 6).toFixed(2) + "px");
+        heroFounders.style.setProperty("--by", (dy * 5).toFixed(2) + "px");
+      }
+
+      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
+        rafId = window.requestAnimationFrame(animateHeroLight);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function scheduleHeroLight() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(animateHeroLight);
+      }
+    }
+
+    heroSection.addEventListener("pointerenter", () => {
+      heroSection.classList.add("is-lit");
+    });
+
+    heroSection.addEventListener("pointermove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      targetY = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+      heroSection.classList.add("is-lit");
+      scheduleHeroLight();
+    });
+
+    heroSection.addEventListener("pointerleave", () => {
+      heroSection.classList.remove("is-lit");
+      targetX = 0.66;
+      targetY = 0.42;
+      scheduleHeroLight();
+    });
+
+    // Founder pill hover shifts the studio rim backlight smoothly toward that founder
+    if (heroFounders) {
+      heroFounders.querySelectorAll(".founder-tag").forEach((tag) => {
+        tag.addEventListener("mouseenter", () => {
+          heroFounders.classList.add("is-focused");
+          heroFounders.style.setProperty(
+            "--halo-x",
+            tag.dataset.founder === "left" ? "34%" : "68%"
+          );
+        });
+        tag.addEventListener("mouseleave", () => {
+          heroFounders.classList.remove("is-focused");
+          heroFounders.style.setProperty("--halo-x", "52%");
+        });
+      });
+    }
+
+    // Subtle Magnetic Pull on Primary Hero CTA
+    if (heroCta) {
+      heroCta.addEventListener("pointermove", (e) => {
+        const rect = heroCta.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        heroCta.style.transform =
+          "translate3d(" + (nx * 5).toFixed(2) + "px, " + (ny * 3.5 - 1).toFixed(2) + "px, 0)";
+      });
+      heroCta.addEventListener("pointerleave", () => {
+        heroCta.style.transform = "";
+      });
+    }
+
+    // Interactive Cursor Spotlight on 4-Metric Gold-Halo Banner
+    if (heroStats) {
+      heroStats.addEventListener("pointermove", (e) => {
+        const rect = heroStats.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const sx = ((e.clientX - rect.left) / rect.width) * 100;
+        const sy = ((e.clientY - rect.top) / rect.height) * 100;
+        heroStats.style.setProperty("--sx", sx.toFixed(1) + "%");
+        heroStats.style.setProperty("--sy", sy.toFixed(1) + "%");
+      });
+    }
+  }
+
+  // 8c. Smooth Cubic-Out Count-Up for Hero Metrics on Initial Load
+  if (heroStats && !prefersReducedMotion) {
+    const counters = Array.from(heroStats.querySelectorAll("strong[data-count]"));
+    if (counters.length) {
+      const duration = 1150;
+      const startDelay = 340;
+
+      window.setTimeout(() => {
+        const startTime = performance.now();
+
+        function stepCounters(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          counters.forEach((el) => {
+            const target = parseInt(el.dataset.count, 10);
+            const suffix = el.dataset.suffix || "";
+            const val = progress >= 1 ? target : Math.max(1, Math.round(target * eased));
+            el.textContent = val + suffix;
+          });
+
+          if (progress < 1) {
+            window.requestAnimationFrame(stepCounters);
+          }
+        }
+
+        window.requestAnimationFrame(stepCounters);
+      }, startDelay);
     }
   }
 })();
