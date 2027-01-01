@@ -729,22 +729,22 @@ section {
 }
 
 /* ==========================================================================
-   Section 1: Editorial Split-Stage Hero & Interactive Founder Reels
+   Section 1: Centered Hero & Illuminated 4-Metric Banner
    ========================================================================== */
 .hero {
-  padding-top: clamp(36px, 4.8vw, 66px);
-  padding-bottom: clamp(64px, 7.6vw, 110px);
+  padding-top: clamp(44px, 5.8vw, 76px);
+  padding-bottom: clamp(64px, 7.8vw, 112px);
 }
 
 .hero .wrap {
-  max-width: 1180px;
+  max-width: 1120px;
 }
 
 .hero-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(28px, 3.8vw, 52px);
+  gap: clamp(34px, 4.4vw, 56px);
 }
 
 /* Staggered Cinema Entrance */
@@ -766,37 +766,41 @@ section {
 }
 
 .hero-copy {
+  width: 100%;
+  min-width: 0;
+  max-width: 920px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 22px;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
 }
 
 .lockup {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 2px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
 .lockup-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
 }
 
 .lockup-brand img {
-  height: 30px;
+  height: 36px;
   width: auto;
   object-fit: contain;
 }
 
 .lockup-name {
-  font-size: clamp(20px, 2vw, 24px);
+  font-size: clamp(23px, 2.5vw, 30px);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: #ffffff;
   line-height: 1;
 }
@@ -804,33 +808,30 @@ section {
 .hero-tagline {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: clamp(13.5px, 1.1vw, 15px);
+  justify-content: center;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  font-style: italic;
+  letter-spacing: -0.005em;
   color: var(--gold);
   line-height: 1.4;
 }
 
 .hero-tagline em {
   font-style: italic;
-  color: var(--gold-bright);
+  color: var(--gold);
 }
 
 .tagline-rule {
-  width: 26px;
-  height: 1.5px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold) 0%, rgba(244, 200, 106, 0.35) 100%);
+  display: none;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 4.3vw, 60px);
+  font-size: clamp(40px, 5.8vw, 76px);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.036em;
-  text-wrap: normal;
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
 }
 
 .h1-lead,
@@ -843,11 +844,11 @@ section {
 }
 
 .hero-copy .lede {
-  font-size: clamp(16.5px, 1.32vw, 19.5px);
-  line-height: 1.62;
-  max-width: 50ch;
+  font-size: clamp(17.5px, 1.55vw, 20.5px);
+  line-height: 1.56;
+  max-width: 56ch;
   color: var(--fg-soft);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .hero-copy .lede strong {
@@ -859,16 +860,15 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 22px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 /* Illuminated 4-Metric Gold-Halo Banner */
 .hero-stats {
-  grid-column: 1 / -1;
   width: 100%;
-  margin-top: clamp(18px, 2.4vw, 32px);
+  margin-top: 6px;
   padding: clamp(24px, 2.8vw, 34px) clamp(26px, 4vw, 52px);
   border-radius: 22px;
   border: 1px solid rgba(232, 190, 110, 0.56);
@@ -908,50 +908,6 @@ section {
   line-height: 1.34;
   color: rgba(255, 255, 255, 0.92);
   letter-spacing: -0.005em;
-}
-
-/* Hero Showcase & Staggered Vertical Reels */
-.hero-showcase {
-  position: relative;
-}
-
-.showcase-aura {
-  position: absolute;
-  inset: -14% -8%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 72% 62% at 55% 48%,
-    rgba(218, 170, 82, 0.22) 0%,
-    rgba(136, 98, 38, 0.06) 48%,
-    transparent 74%
-  );
-  filter: blur(20px);
-}
-
-.partner-card {
-  margin: 0;
-  width: 100%;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #060504;
-  box-shadow:
-    inset 0 1px 0 rgba(251, 226, 164, 0.45),
-    0 26px 64px rgba(0, 0, 0, 0.78);
-  transition: transform 0.45s var(--ease-out), box-shadow 0.35s ease;
-}
-
-.partner-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    inset 0 1px 0 rgba(251, 226, 164, 0.65),
-    0 32px 74px rgba(0, 0, 0, 0.86);
-}
-
-.partner-card img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .reels {
@@ -2337,65 +2293,16 @@ footer {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Desktop Split -> Tablet Stack -> Mobile Carousel)
+   Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 980px) {
   .hero {
     padding-top: clamp(32px, 5vw, 54px);
   }
 
-  .hero-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
-  }
-
-  .hero-copy {
-    order: 1;
-    width: 100%;
-    min-width: 0;
-    align-items: center;
-    text-align: center;
-    max-width: 680px;
-    margin-inline: auto;
-  }
-
   .hero-stats {
-    order: 2;
-    margin-top: 0;
     padding: 24px 28px;
     gap: 20px;
-  }
-
-  .hero-showcase {
-    order: 3;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .lockup {
-    align-items: center;
-  }
-
-  .hero-tagline {
-    justify-content: center;
-  }
-
-  .ctas {
-    justify-content: center;
-  }
-
-  .hero-stat {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .reels {
-    max-width: 560px;
-    margin-inline: auto;
-  }
-
-  .reel-stagger {
-    margin-top: 22px;
   }
 }
 
