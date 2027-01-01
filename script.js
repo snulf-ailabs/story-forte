@@ -270,48 +270,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Mobile Sticky Bottom CTA: Show After Hero, Hide Near Registration Form
-     ------------------------------------------------------------------------ */
-  const mobileSticky = document.getElementById("mobile-sticky");
-  const heroCta = document.getElementById("hero-cta-btn");
-  if (mobileSticky && leadFormWrap) {
-    let formVisible = false;
-    let passedHero = false;
-
-    function syncSticky() {
-      mobileSticky.classList.toggle("off", !passedHero || formVisible);
-    }
-
-    if ("IntersectionObserver" in window) {
-      const formObs = new IntersectionObserver(
-        (entries) => {
-          formVisible = entries[0].isIntersecting;
-          syncSticky();
-        },
-        { threshold: 0.1 }
-      );
-      formObs.observe(leadFormWrap);
-
-      if (heroCta) {
-        const heroObs = new IntersectionObserver(
-          (entries) => {
-            passedHero = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-            syncSticky();
-          },
-          { threshold: 0 }
-        );
-        heroObs.observe(heroCta);
-      }
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Desktop Header WOW Features:
+     7. Desktop Header WOW Features:
         - Gliding Gold Pill Nav Indicator
         - Cursor-Reactive Cinema Softbox Spotlight & Founders Depth Parallax
         - Magnetic Hero CTA & Founder Hover Halo Focus
         - Animated Metric Count-Up & Interactive 4-Metric Banner Spotlight
      ------------------------------------------------------------------------ */
+  const heroCta = document.getElementById("hero-cta-btn");
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
