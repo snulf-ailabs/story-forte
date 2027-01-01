@@ -38,7 +38,136 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive Vertical Founder Reels (Play / Pause / Captions / Progress)
+     2. Hairline Reading Progress Bar, Scrolled Nav & Active Section Spy
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const siteHeader = document.getElementById("site-header");
+  const desktopNavLinks = Array.from(document.querySelectorAll("#desktop-nav a"));
+  const spyTargets = desktopNavLinks
+    .map((link) => {
+      const id = (link.getAttribute("href") || "").replace(/^#/, "");
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
+  let scrollTicking = false;
+  function updateScrollUI() {
+    scrollTicking = false;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 24);
+    }
+
+    if (spyTargets.length) {
+      const anchorOffset = window.innerHeight * 0.34;
+      let activeItem = null;
+      for (let i = 0; i < spyTargets.length; i++) {
+        const rect = spyTargets[i].el.getBoundingClientRect();
+        if (rect.top <= anchorOffset) {
+          activeItem = spyTargets[i];
+        }
+      }
+      desktopNavLinks.forEach((link) => {
+        const isActive = activeItem && activeItem.link === link;
+        link.classList.toggle("is-active", Boolean(isActive));
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollUI);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
+
+  /* ------------------------------------------------------------------------
+     3. Mobile Frosted Glass Navigation Drawer
+     ------------------------------------------------------------------------ */
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+  if (mobileMenuBtn && mobileDrawer) {
+    function setDrawerOpen(open) {
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileDrawer.hidden = !open;
+    }
+
+    mobileMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      setDrawerOpen(!isOpen);
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setDrawerOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (mobileDrawer.hidden) return;
+      if (!mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        setDrawerOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileDrawer.hidden) {
+        setDrawerOpen(false);
+        mobileMenuBtn.focus();
+      }
+    });
+
+    window.addEventListener(
+      "resize",
+      () => {
+        if (window.innerWidth > 760 && !mobileDrawer.hidden) {
+          setDrawerOpen(false);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Subtle Desktop Pointer Spotlight on Illuminated Gold-Rim Cards
+     ------------------------------------------------------------------------ */
+  const finePointer =
+    window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (finePointer) {
+    document.querySelectorAll(".forte-rim").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", x.toFixed(1) + "%");
+        card.style.setProperty("--my", y.toFixed(1) + "%");
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Interactive Vertical Founder Reels (Play / Pause / Captions / Progress)
      ------------------------------------------------------------------------ */
   const reelScripts = [
     [
@@ -53,7 +182,7 @@
     ]
   ];
 
-  const reelCards = document.querySelectorAll(".reel");
+  const reelCards = Array.from(document.querySelectorAll(".reel"));
   const reelTimers = new Map();
 
   function stopReel(card) {
@@ -65,11 +194,11 @@
     }
     const playIcon = card.querySelector(".icon-play");
     const pauseIcon = card.querySelector(".icon-pause");
-    const progressBar = card.querySelector(".reel-progress-bar");
+    const progressBarEl = card.querySelector(".reel-progress-bar");
     const playBtn = card.querySelector("[data-action='toggle-play']");
     if (playIcon) playIcon.style.display = "";
     if (pauseIcon) pauseIcon.style.display = "none";
-    if (progressBar) progressBar.style.width = "0%";
+    if (progressBarEl) progressBarEl.style.width = "0%";
     if (playBtn) playBtn.setAttribute("aria-label", "Play story preview");
   }
 
@@ -81,7 +210,7 @@
     const idx = Number(card.dataset.reel || 0);
     const lines = reelScripts[idx] || reelScripts[0];
     const subtitleEl = card.querySelector(".reel-subtitle");
-    const progressBar = card.querySelector(".reel-progress-bar");
+    const progressBarEl = card.querySelector(".reel-progress-bar");
     const playIcon = card.querySelector(".icon-play");
     const pauseIcon = card.querySelector(".icon-pause");
     const playBtn = card.querySelector("[data-action='toggle-play']");
@@ -97,7 +226,7 @@
 
     function updateFrame() {
       const pct = Math.min(100, (elapsed / totalMs) * 100);
-      if (progressBar) progressBar.style.width = pct + "%";
+      if (progressBarEl) progressBarEl.style.width = pct + "%";
       const lineIdx = Math.min(lines.length - 1, Math.floor((elapsed / totalMs) * lines.length));
       if (subtitleEl) subtitleEl.textContent = lines[lineIdx];
     }
@@ -151,8 +280,57 @@
     }
   });
 
+  /* Mobile Carousel Pagination Sync for Hero Reels */
+  const heroReels = document.getElementById("hero-reels");
+  const reelDots = Array.from(document.querySelectorAll("[data-reel-dot]"));
+
+  if (heroReels && reelDots.length && reelCards.length) {
+    function setActiveDot(idx) {
+      reelDots.forEach((dot, i) => {
+        const active = i === idx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    reelDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.getAttribute("data-reel-dot") || 0);
+        const target = reelCards[idx];
+        if (target) {
+          const targetLeft = target.offsetLeft - (heroReels.clientWidth - target.offsetWidth) / 2;
+          heroReels.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          setActiveDot(idx);
+        }
+      });
+    });
+
+    let carouselTimer = null;
+    heroReels.addEventListener(
+      "scroll",
+      () => {
+        if (carouselTimer) clearTimeout(carouselTimer);
+        carouselTimer = setTimeout(() => {
+          const trackCenter = heroReels.scrollLeft + heroReels.clientWidth / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+          reelCards.forEach((card, i) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const dist = Math.abs(trackCenter - cardCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
+            }
+          });
+          setActiveDot(closestIdx);
+        }, 60);
+      },
+      { passive: true }
+    );
+  }
+
   /* ------------------------------------------------------------------------
-     3. Service Tier CTA -> Auto-Select Dropdown & Smooth Scroll to Form
+     6. Service Tier CTA -> Auto-Select Dropdown, Pulse & Smooth Scroll
      ------------------------------------------------------------------------ */
   const serviceSelect = document.getElementById("service-select");
   const leadFormWrap = document.getElementById("lead-form");
@@ -163,6 +341,9 @@
       const value = btn.getAttribute("data-select-service");
       if (serviceSelect && value) {
         serviceSelect.value = value;
+        serviceSelect.classList.remove("select-pulse");
+        void serviceSelect.offsetWidth;
+        serviceSelect.classList.add("select-pulse");
       }
       if (leadFormWrap) {
         leadFormWrap.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -171,7 +352,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Client Registration Form Validation & Submission Feedback
+     7. Client Registration Form Validation & Submission Feedback
      ------------------------------------------------------------------------ */
   const form = document.getElementById("registration-form");
   const thanks = document.getElementById("form-thanks");
@@ -247,7 +428,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Mobile Sticky Bottom CTA: Show After Hero, Hide Near Registration Form
+     8. Mobile Sticky Bottom CTA: Show After Hero, Hide Near Registration Form
      ------------------------------------------------------------------------ */
   const mobileSticky = document.getElementById("mobile-sticky");
   const heroCta = document.getElementById("hero-cta-btn");

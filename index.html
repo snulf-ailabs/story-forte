@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050403" />
-  <title>Story Forte — Personal Branding Agency for Founders</title>
+  <title>Story Forte — Anda Sudah Ahli. Sekarang, Buat Orang Tahu.</title>
   <meta
     name="description"
-    content="Story Forte is a personal branding, storytelling, and production agency for founders and entrepreneurs. We find stories only you can tell. We handle the rest."
+    content="Story Forte menggali cerita Anda dan mengubahnya menjadi personal brand yang diingat dan dipercaya. Anda fokus ke bisnis, kami urus kontennya. Stories that win hearts. Scripts that drive results."
   />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,6 +19,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Hairline Gold Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
   <!-- Atmospheric Brand Stage: Warm Top-Left Spotlight & Cinema Beams -->
   <div class="brand-stage" aria-hidden="true">
     <div class="brand-beams"></div>
@@ -31,139 +36,200 @@
         <img src="assets/story-forte-logo.png" alt="Story Forte Logo" />
         <span class="brand-wordmark">Story Forte<sup>®</sup></span>
       </a>
-      <nav aria-label="Sections">
+      <nav aria-label="Sections" id="desktop-nav">
         <a href="#how">How It Works</a>
         <a href="#engagements">Our Services</a>
         <a href="#proof">Results</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#lead-form" class="btn-primary nav-cta" id="nav-cta-btn">Become a client</a>
+      <div class="nav-actions">
+        <a href="#lead-form" class="btn-primary nav-cta" id="nav-cta-btn">Konsultasi Gratis</a>
+        <button
+          type="button"
+          class="nav-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
     </header>
+
+    <!-- Mobile Frosted Obsidian-Gold Drawer -->
+    <nav class="mobile-drawer forte-rim" id="mobile-nav-drawer" aria-label="Mobile sections" hidden>
+      <a href="#how">How It Works</a>
+      <a href="#engagements">Our Services</a>
+      <a href="#proof">Results</a>
+      <a href="#faq">FAQ</a>
+      <a href="#lead-form" class="mobile-drawer-cta">Konsultasi Gratis <span aria-hidden="true">→</span></a>
+    </nav>
   </div>
 
   <main>
-    <!-- Section 1: Hero & Interactive Vertical Founder Reels -->
+    <!-- Section 1: Editorial Split-Stage Hero & Interactive Vertical Founder Reels -->
     <section id="top" class="hero">
       <div class="wrap">
-        <div class="hero-copy">
-          <div class="lockup">
-            <div class="lockup-brand">
-              <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" />
-              <span class="lockup-name">Story Forte</span>
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <div class="lockup hero-enter" style="--delay: 0ms">
+              <div class="lockup-brand">
+                <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" />
+                <span class="lockup-name">Story Forte</span>
+              </div>
+              <p class="hero-tagline">
+                <span class="tagline-rule" aria-hidden="true"></span>
+                <span>Stories that win hearts. <em>Scripts that drive results.</em></span>
+              </p>
             </div>
-            <p class="lockup-sub">Personal branding for entrepreneurs and content creators</p>
+
+            <h1 class="hero-enter" style="--delay: 90ms">
+              <span class="h1-lead">Anda sudah ahli.</span>
+              <span class="h1-punch">Sekarang, <span class="brand-underline">buat orang tahu.</span></span>
+            </h1>
+
+            <p class="lede hero-enter" style="--delay: 170ms">
+              Story Forte menggali cerita Anda dan mengubahnya menjadi personal brand yang diingat dan dipercaya.
+              <strong>Anda fokus ke bisnis, kami urus kontennya.</strong>
+            </p>
+
+            <div class="ctas hero-enter" style="--delay: 240ms">
+              <a href="#lead-form" class="btn-primary btn-shine" id="hero-cta-btn">
+                <span>Konsultasi Gratis</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#how" class="text-link">See how it works <span class="chev" aria-hidden="true">›</span></a>
+            </div>
           </div>
 
-          <h1>
-            Imagine walking into a room where people already
-            <span class="brand-underline">know your name</span> and trust your word.
-          </h1>
-          <p class="lede">We find <strong>stories only you can tell.</strong> We handle the rest.</p>
+          <div class="hero-showcase hero-enter" style="--delay: 200ms">
+            <div class="showcase-aura" aria-hidden="true"></div>
+            <div class="reels" id="hero-reels" aria-label="Featured founder story reels">
+              <!-- Reel 1 -->
+              <article class="reel forte-rim" data-reel="0" id="reel-card-1">
+                <div class="screen" role="region" aria-label="Founder story reel by Kenji Halim">
+                  <div class="reel-progress" aria-hidden="true">
+                    <div class="reel-progress-bar"></div>
+                  </div>
+                  <img src="assets/reel-1.jpg" alt="Kenji Halim in a Story Forte documentary interview" />
+                  <div class="reel-hook">“Why the best operators stay invisible — until they don’t.”</div>
+                  <div class="reel-subtitle" aria-live="polite"></div>
+                  <button
+                    type="button"
+                    class="video-play-center"
+                    data-action="toggle-play"
+                    aria-label="Play Kenji Halim story preview"
+                  >
+                    <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                    <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="video-sound"
+                    data-action="toggle-sound"
+                    aria-pressed="false"
+                    aria-label="Toggle captions audio mode"
+                  >
+                    <svg class="icon-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <svg class="icon-unmuted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="cap">
+                  <strong>@kenji.halim</strong>
+                  <span>Hospitality Consulting</span>
+                </div>
+              </article>
 
-          <div class="ctas">
-            <a href="#lead-form" class="btn-primary" id="hero-cta-btn">Become a client</a>
-            <a href="#how" class="text-link">See how it works <span class="chev" aria-hidden="true">›</span></a>
+              <!-- Reel 2 -->
+              <article class="reel reel-stagger forte-rim" data-reel="1" id="reel-card-2">
+                <div class="screen" role="region" aria-label="Founder story reel by Clara Wijaya">
+                  <div class="reel-progress" aria-hidden="true">
+                    <div class="reel-progress-bar"></div>
+                  </div>
+                  <img src="assets/reel-2.jpg" alt="Clara Wijaya on set with Story Forte" />
+                  <div class="reel-hook">“The costly brand mistake I stopped making in year four.”</div>
+                  <div class="reel-subtitle" aria-live="polite"></div>
+                  <button
+                    type="button"
+                    class="video-play-center"
+                    data-action="toggle-play"
+                    aria-label="Play Clara Wijaya story preview"
+                  >
+                    <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                    <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="video-sound"
+                    data-action="toggle-sound"
+                    aria-pressed="false"
+                    aria-label="Toggle captions audio mode"
+                  >
+                    <svg class="icon-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <svg class="icon-unmuted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="cap">
+                  <strong>Clara Wijaya</strong>
+                  <span>Founder, Atelier Vela</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Mobile Carousel Indicators -->
+            <div class="reel-dots" id="reel-dots" aria-label="Switch featured reel">
+              <button type="button" class="reel-dot is-active" data-reel-dot="0" aria-label="View Kenji Halim reel" aria-pressed="true"></button>
+              <button type="button" class="reel-dot" data-reel-dot="1" aria-label="View Clara Wijaya reel" aria-pressed="false"></button>
+            </div>
           </div>
 
-          <p class="micro-proof">Trusted by <strong>50+ entrepreneurs</strong> · Limited client slots each month</p>
-        </div>
-
-        <div class="reels">
-          <!-- Reel 1 -->
-          <article class="reel forte-rim rv" data-reel="0" id="reel-card-1">
-            <div class="screen" role="region" aria-label="Founder story reel by Kenji Halim">
-              <div class="reel-progress" aria-hidden="true">
-                <div class="reel-progress-bar"></div>
-              </div>
-              <img src="assets/reel-1.jpg" alt="Kenji Halim in a Story Forte documentary interview" />
-              <div class="reel-hook">“Why the best operators stay invisible — until they don’t.”</div>
-              <div class="reel-subtitle" aria-live="polite"></div>
-              <button
-                type="button"
-                class="video-play-center"
-                data-action="toggle-play"
-                aria-label="Play Kenji Halim story preview"
-              >
-                <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="7,4 20,12 7,20" />
-                </svg>
-                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="video-sound"
-                data-action="toggle-sound"
-                aria-pressed="false"
-                aria-label="Toggle captions audio mode"
-              >
-                <svg class="icon-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <line x1="23" y1="9" x2="17" y2="15"></line>
-                  <line x1="17" y1="9" x2="23" y2="15"></line>
-                </svg>
-                <svg class="icon-unmuted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg>
-              </button>
+          <!-- Illuminated 4-Metric Gold-Halo Banner -->
+          <div class="hero-stats hero-enter" style="--delay: 310ms" aria-label="Story Forte track record">
+            <div class="hero-stat">
+              <strong>100+</strong>
+              <span>Personal Brand</span>
             </div>
-            <div class="cap">
-              <strong>@kenji.halim</strong>
-              <span>Hospitality Consulting</span>
+            <div class="hero-stat">
+              <strong>20</strong>
+              <span>Industry Partners</span>
             </div>
-          </article>
-
-          <!-- Reel 2 -->
-          <article class="reel forte-rim rv" data-reel="1" id="reel-card-2">
-            <div class="screen" role="region" aria-label="Founder story reel by Clara Wijaya">
-              <div class="reel-progress" aria-hidden="true">
-                <div class="reel-progress-bar"></div>
-              </div>
-              <img src="assets/reel-2.jpg" alt="Clara Wijaya on set with Story Forte" />
-              <div class="reel-hook">“The costly brand mistake I stopped making in year four.”</div>
-              <div class="reel-subtitle" aria-live="polite"></div>
-              <button
-                type="button"
-                class="video-play-center"
-                data-action="toggle-play"
-                aria-label="Play Clara Wijaya story preview"
-              >
-                <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="7,4 20,12 7,20" />
-                </svg>
-                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="video-sound"
-                data-action="toggle-sound"
-                aria-pressed="false"
-                aria-label="Toggle captions audio mode"
-              >
-                <svg class="icon-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <line x1="23" y1="9" x2="17" y2="15"></line>
-                  <line x1="17" y1="9" x2="23" y2="15"></line>
-                </svg>
-                <svg class="icon-unmuted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg>
-              </button>
+            <div class="hero-stat">
+              <strong>30</strong>
+              <span>Videos per Batch</span>
             </div>
-            <div class="cap">
-              <strong>Clara Wijaya</strong>
-              <span>Founder, Atelier Vela</span>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Winning Content<br />Success Rate</span>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -587,7 +653,7 @@
         <div class="apply-grid">
           <!-- Left Column: Copy + FAQ + Instagram -->
           <div class="apply-copy rv">
-            <p class="eyebrow">Become a client</p>
+            <p class="eyebrow">Konsultasi Gratis</p>
             <h2>Your story has <span class="brand-underline">waited long enough.</span></h2>
             <p>
               Story Forte takes on a limited number of clients each month. We review every registration within one working day, and if we're a fit, we'll reach out on WhatsApp to arrange an introductory call.
@@ -720,7 +786,7 @@
                 </div>
 
                 <button type="submit" class="btn-primary form-submit" id="submit-registration-btn">
-                  Become a client
+                  Konsultasi Gratis
                 </button>
               </div>
             </form>
@@ -756,7 +822,7 @@
   <!-- Mobile Bottom Sticky Bar -->
   <div class="sticky off" id="mobile-sticky" aria-label="Quick client registration bar">
     <span>Limited client slots</span>
-    <a href="#lead-form" class="btn-primary">Become a client</a>
+    <a href="#lead-form" class="btn-primary">Konsultasi Gratis</a>
   </div>
 
   <script src="script.js"></script>
