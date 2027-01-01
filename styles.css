@@ -72,6 +72,13 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Default 125% Desktop Zoom (keeps mobile & narrow viewports untouched) */
+@media (min-width: 1024px) {
+  html {
+    zoom: 1.25;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -953,6 +960,47 @@ section {
   width: 100%;
   height: auto;
   mix-blend-mode: lighten;
+}
+
+.founder-tag {
+  position: absolute;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(6, 5, 4, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 200, 106, 0.28);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  color: rgba(255, 250, 240, 0.94);
+  font-size: clamp(10px, 0.92vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.founder-tag::before {
+  content: "";
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px rgba(244, 200, 106, 0.7);
+  flex-shrink: 0;
+}
+
+.founder-tag--left {
+  left: 4%;
+}
+
+.founder-tag--right {
+  right: 2%;
 }
 
 /* Illuminated 4-Metric Gold-Halo Banner */
