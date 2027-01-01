@@ -729,22 +729,23 @@ section {
 }
 
 /* ==========================================================================
-   Section 1: Centered Hero & Illuminated 4-Metric Banner
+   Section 1: Desktop Split-Stage Hero (Header.png) & Illuminated 4-Metric Banner
    ========================================================================== */
 .hero {
-  padding-top: clamp(44px, 5.8vw, 76px);
-  padding-bottom: clamp(64px, 7.8vw, 112px);
+  padding-top: clamp(26px, 3.2vw, 44px);
+  padding-bottom: clamp(64px, 7.6vw, 108px);
 }
 
 .hero .wrap {
-  max-width: 1120px;
+  max-width: 1140px;
 }
 
 .hero-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(34px, 4.4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.10fr);
+  align-items: end;
+  column-gap: clamp(18px, 2.4vw, 34px);
+  row-gap: 0;
 }
 
 /* Staggered Cinema Entrance */
@@ -768,19 +769,18 @@ section {
 .hero-copy {
   width: 100%;
   min-width: 0;
-  max-width: 920px;
-  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 20px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+  padding-bottom: 34px;
 }
 
 .lockup {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   margin-bottom: 4px;
 }
@@ -788,19 +788,19 @@ section {
 .lockup-brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 11px;
 }
 
 .lockup-brand img {
-  height: 36px;
+  height: 26px;
   width: auto;
   object-fit: contain;
 }
 
 .lockup-name {
-  font-size: clamp(23px, 2.5vw, 30px);
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: #ffffff;
   line-height: 1;
 }
@@ -808,33 +808,37 @@ section {
 .hero-tagline {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 15px;
+  gap: 11px;
+  font-size: 13.5px;
   font-weight: 500;
-  font-style: italic;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.005em;
   color: var(--gold);
   line-height: 1.4;
 }
 
 .hero-tagline em {
   font-style: italic;
-  color: var(--gold);
+  color: var(--gold-bright);
 }
 
 .tagline-rule {
-  display: none;
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(244, 200, 106, 0.32) 100%);
 }
 
 .hero h1 {
-  font-size: clamp(40px, 5.8vw, 76px);
+  font-size: clamp(36px, 4.1vw, 54px);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
+  line-height: 1.09;
+  letter-spacing: -0.036em;
+  text-wrap: normal;
 }
 
 .h1-lead,
+.h1-mid,
 .h1-punch {
   display: block;
 }
@@ -844,11 +848,11 @@ section {
 }
 
 .hero-copy .lede {
-  font-size: clamp(17.5px, 1.55vw, 20.5px);
-  line-height: 1.56;
-  max-width: 56ch;
+  font-size: clamp(14.5px, 1.18vw, 16.5px);
+  line-height: 1.58;
+  max-width: 44ch;
   color: var(--fg-soft);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .hero-copy .lede strong {
@@ -860,15 +864,107 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 22px;
+  justify-content: flex-start;
+  gap: 20px;
   margin-top: 6px;
+}
+
+/* Desktop Right Column: Seamless Founders Portrait + Badge + Nameplates */
+.hero-founders {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.founders-kicker {
+  align-self: flex-start;
+  margin-left: 14%;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.02;
+  user-select: none;
+}
+
+.fk-line {
+  display: inline-block;
+  font-size: clamp(19px, 1.85vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.fk-main {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fk-badge {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(196, 152, 62, 0.94) 0%, rgba(138, 102, 34, 0.96) 100%);
+  border: 1px solid rgba(251, 226, 164, 0.72);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  transform: rotate(-6deg);
+  box-shadow: 0 4px 16px rgba(244, 200, 106, 0.28);
+}
+
+.founders-portrait {
+  width: 100%;
+  max-width: 550px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.founders-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.founders-names {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.founder-tag {
+  padding: 5px 12px;
+  background: linear-gradient(180deg, rgba(90, 75, 36, 0.88) 0%, rgba(68, 56, 25, 0.92) 100%);
+  border: 1px solid rgba(218, 178, 92, 0.28);
+  color: #f3e7ce;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-align: center;
 }
 
 /* Illuminated 4-Metric Gold-Halo Banner */
 .hero-stats {
+  grid-column: 1 / -1;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 20px;
   padding: clamp(24px, 2.8vw, 34px) clamp(26px, 4vw, 52px);
   border-radius: 22px;
   border: 1px solid rgba(232, 190, 110, 0.56);
@@ -2300,7 +2396,50 @@ footer {
     padding-top: clamp(32px, 5vw, 54px);
   }
 
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-bottom: 0;
+  }
+
+  .lockup {
+    align-items: center;
+  }
+
+  .lockup-brand img {
+    height: 32px;
+  }
+
+  .lockup-name {
+    font-size: 24px;
+  }
+
+  .hero-tagline {
+    justify-content: center;
+    font-style: italic;
+  }
+
+  .tagline-rule {
+    display: none;
+  }
+
+  .ctas {
+    justify-content: center;
+  }
+
+  .hero-founders {
+    display: none;
+  }
+
   .hero-stats {
+    margin-top: 4px;
     padding: 24px 28px;
     gap: 20px;
   }
