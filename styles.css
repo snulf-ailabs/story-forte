@@ -742,9 +742,9 @@ section {
 
 .hero-stage {
   display: grid;
-  grid-template-columns: minmax(0, 406px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 42.5%) minmax(0, 57.5%);
   align-items: stretch;
-  column-gap: 14px;
+  column-gap: clamp(12px, 1.5vw, 18px);
   row-gap: 0;
 }
 
@@ -761,7 +761,7 @@ section {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
     filter: none;
   }
 }
@@ -774,15 +774,15 @@ section {
   align-items: flex-start;
   text-align: left;
   gap: 0;
-  padding-bottom: 32px;
+  padding-bottom: clamp(20px, 2.8vw, 32px);
 }
 
 .lockup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 10px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
 }
 
 .lockup-brand {
@@ -809,7 +809,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 12.5px;
+  font-size: clamp(11.5px, 1.15vw, 12.5px);
   font-weight: 500;
   letter-spacing: 0.005em;
   color: var(--gold);
@@ -830,12 +830,12 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(38px, 3.65vw, 50px);
+  font-size: clamp(32px, 3.85vw, 50px);
   font-weight: 400;
   line-height: 1.07;
   letter-spacing: -0.036em;
   text-wrap: normal;
-  margin-bottom: 22px;
+  margin-bottom: clamp(16px, 2vw, 22px);
 }
 
 .h1-lead,
@@ -846,17 +846,20 @@ section {
 
 .hero h1 .brand-underline {
   white-space: nowrap;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.92);
   text-decoration-thickness: 2.5px;
   text-underline-offset: 6px;
 }
 
 .hero-copy .lede {
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.3vw, 14.5px);
   line-height: 1.58;
   max-width: 44ch;
   color: var(--fg-soft);
   text-wrap: pretty;
-  margin-bottom: 26px;
+  margin-bottom: clamp(18px, 2.2vw, 26px);
 }
 
 .hero-copy .lede strong {
@@ -869,13 +872,13 @@ section {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 20px;
+  gap: clamp(14px, 1.8vw, 20px);
   margin-top: 0;
 }
 
 .hero .ctas .btn-primary {
   min-height: 44px;
-  padding: 0 24px;
+  padding: 0 clamp(18px, 2.2vw, 24px);
   font-size: 14px;
 }
 
@@ -949,6 +952,7 @@ section {
   display: block;
   width: 100%;
   height: auto;
+  mix-blend-mode: lighten;
 }
 
 /* Illuminated 4-Metric Gold-Halo Banner */
@@ -2382,71 +2386,6 @@ footer {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 980px) {
-  .hero {
-    padding-top: clamp(32px, 5vw, 54px);
-  }
-
-  .hero-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .hero-copy {
-    align-items: center;
-    text-align: center;
-    max-width: 680px;
-    margin-inline: auto;
-    gap: 18px;
-    padding-bottom: 0;
-  }
-
-  .lockup {
-    align-items: center;
-    margin-bottom: 4px;
-  }
-
-  .lockup-brand img {
-    height: 32px;
-  }
-
-  .lockup-name {
-    font-size: 24px;
-  }
-
-  .hero-tagline {
-    justify-content: center;
-    font-style: italic;
-  }
-
-  .tagline-rule {
-    display: none;
-  }
-
-  .hero h1 {
-    margin-bottom: 0;
-  }
-
-  .hero-copy .lede {
-    margin-bottom: 0;
-    font-size: 16px;
-  }
-
-  .ctas {
-    justify-content: center;
-  }
-
-  .hero-founders {
-    display: none;
-  }
-
-  .hero-stats {
-    margin-top: 4px;
-    padding: 24px 28px;
-    gap: 20px;
-  }
-}
-
 @media (max-width: 900px) {
   .apply-grid {
     grid-template-columns: 1fr;
@@ -2517,9 +2456,69 @@ footer {
     padding-block: clamp(68px, 11vw, 96px);
   }
 
+  .hero {
+    padding-top: clamp(28px, 5vw, 48px);
+  }
+
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    gap: 18px;
+    padding-bottom: 0;
+  }
+
+  .lockup {
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .lockup-brand img {
+    height: 30px;
+  }
+
+  .lockup-name {
+    font-size: 22px;
+  }
+
+  .hero-tagline {
+    justify-content: center;
+    font-style: italic;
+  }
+
+  .tagline-rule {
+    display: none;
+  }
+
   .hero h1 {
     font-size: clamp(32px, 8.8vw, 44px);
     line-height: 1.12;
+    margin-bottom: 0;
+  }
+
+  .hero-copy .lede {
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .ctas {
+    justify-content: center;
+  }
+
+  .hero-founders {
+    display: none;
+  }
+
+  .hero-stats {
+    margin-top: 4px;
+    padding: 24px 24px;
+    gap: 20px;
   }
 
   h2 {
