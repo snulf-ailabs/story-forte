@@ -434,30 +434,6 @@ section {
   transform: translateX(3px);
 }
 
-/* ==========================================================================
-   Top Hairline Reading Progress Bar
-   ========================================================================== */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 90;
-  background: rgba(244, 200, 106, 0.08);
-  pointer-events: none;
-}
-
-.scroll-progress-bar {
-  height: 100%;
-  width: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--gold-mid) 0%, var(--gold) 65%, var(--gold-bright) 100%);
-  box-shadow: 0 0 12px rgba(244, 200, 106, 0.55);
-  will-change: transform;
-}
-
 /* Subtle Desktop Cursor Spotlight Sheen on Illuminated Cards */
 @media (hover: hover) and (pointer: fine) {
   .forte-rim::after {

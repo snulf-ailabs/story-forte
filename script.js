@@ -38,9 +38,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Hairline Reading Progress Bar, Scrolled Nav & Active Section Spy
+     2. Scrolled Nav & Active Section Spy
      ------------------------------------------------------------------------ */
-  const progressBar = document.getElementById("scroll-progress-bar");
   const siteHeader = document.getElementById("site-header");
   const desktopNavLinks = Array.from(document.querySelectorAll("#desktop-nav a"));
   const spyTargets = desktopNavLinks
@@ -57,11 +56,6 @@
     scrollTicking = false;
     const scrollY = window.scrollY || window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-    }
 
     if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", scrollY > 24);
