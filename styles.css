@@ -735,9 +735,9 @@ section {
 
 .hero-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: clamp(32px, 4.2vw, 64px);
+  gap: clamp(28px, 3.8vw, 52px);
 }
 
 /* Staggered Cinema Entrance */
@@ -910,16 +910,41 @@ section {
 
 .showcase-aura {
   position: absolute;
-  inset: -14% -10%;
+  inset: -14% -8%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 68% 58% at 50% 48%,
-    rgba(218, 170, 82, 0.20) 0%,
-    rgba(136, 98, 38, 0.06) 46%,
+    ellipse 72% 62% at 55% 48%,
+    rgba(218, 170, 82, 0.22) 0%,
+    rgba(136, 98, 38, 0.06) 48%,
     transparent 74%
   );
-  filter: blur(18px);
+  filter: blur(20px);
+}
+
+.partner-card {
+  margin: 0;
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #060504;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 226, 164, 0.45),
+    0 26px 64px rgba(0, 0, 0, 0.78);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 226, 164, 0.65),
+    0 32px 74px rgba(0, 0, 0, 0.86);
+}
+
+.partner-card img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .reels {
