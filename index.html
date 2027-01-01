@@ -10,6 +10,7 @@
     content="Story Forte menggali cerita Anda dan mengubahnya menjadi personal brand yang diingat dan dipercaya. Anda fokus ke bisnis, kami urus kontennya. Stories that win hearts. Scripts that drive results."
   />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preload" as="image" href="assets/founders-cutout.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -28,7 +29,7 @@
   <div class="nav-shell">
     <header class="nav" id="site-header">
       <a href="#top" class="brand-mark" aria-label="Story Forte Home">
-        <img src="assets/story-forte-logo.png" alt="Story Forte Logo" />
+        <img src="assets/story-forte-logo.png" alt="Story Forte Logo" width="432" height="249" decoding="async" />
         <span class="brand-wordmark">Story Forte<sup>®</sup></span>
       </a>
       <nav aria-label="Sections" id="desktop-nav">
@@ -66,7 +67,7 @@
   </div>
 
   <main>
-    <!-- Section 1: Editorial Split-Stage Hero & Interactive Vertical Founder Reels -->
+    <!-- Section 1: Editorial Split-Stage Hero -->
     <section id="top" class="hero">
       <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="wrap">
@@ -74,7 +75,7 @@
           <div class="hero-copy">
             <div class="lockup hero-enter" style="--delay: 0ms">
               <div class="lockup-brand">
-                <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" />
+                <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" width="432" height="249" decoding="async" />
                 <span class="lockup-name">Story Forte</span>
               </div>
               <p class="hero-tagline">
@@ -103,7 +104,7 @@
             </div>
           </div>
 
-          <!-- Desktop Founders Showcase (Priska Dyra & Eric W. Tjokrorahardjo) -->
+          <!-- Founders Showcase (Priska Dyra & Eric W. Tjokrorahardjo) -->
           <div class="hero-founders hero-enter" style="--delay: 160ms">
             <div class="founders-halo" aria-hidden="true"></div>
             <div class="founders-kicker" aria-label="Meet Your Storytelling Partner">
@@ -114,12 +115,17 @@
               </span>
             </div>
             <div class="founders-portrait">
-              <img
-                src="assets/founders-cutout.png"
-                alt="Priska Dyra and Eric W. Tjokrorahardjo, Founders of Story Forte"
-                width="1204"
-                height="832"
-              />
+              <picture>
+                <source srcset="assets/founders-cutout.webp" type="image/webp" />
+                <img
+                  src="assets/founders-cutout.png"
+                  alt="Priska Dyra and Eric W. Tjokrorahardjo, Founders of Story Forte"
+                  width="1204"
+                  height="832"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
               <span class="founder-tag founder-tag--left" data-founder="left">
                 <span class="founder-name">Priska Dyra</span>
                 <span class="founder-role" aria-hidden="true">· Founder</span>
@@ -198,7 +204,7 @@
         <div class="forte-head rv">
           <div class="forte-head-copy">
             <div class="forte-brand-row">
-              <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" />
+              <img src="assets/story-forte-logo.png" alt="Story Forte Emblem" width="432" height="249" loading="lazy" decoding="async" />
               <span class="forte-brand-tag">Story Forte · SPECIAL FRAMEWORK</span>
             </div>
             <h2>
@@ -428,7 +434,10 @@
         <div class="rcs">
           <article class="rc forte-rim rv">
             <div class="rc-media">
-              <img src="assets/case-1.jpg" alt="Daniel Tan in a Story Forte founder campaign" />
+              <picture>
+                <source srcset="assets/case-1.webp" type="image/webp" />
+                <img src="assets/case-1.jpg" alt="Daniel Tan in a Story Forte founder campaign" width="800" height="1066" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="rc-body">
               <div class="rc-metric">900 → 5K</div>
@@ -444,7 +453,10 @@
 
           <article class="rc forte-rim rv">
             <div class="rc-media">
-              <img src="assets/case-2.jpg" alt="Nadia Kusuma in a Story Forte founder campaign" />
+              <picture>
+                <source srcset="assets/case-2.webp" type="image/webp" />
+                <img src="assets/case-2.jpg" alt="Nadia Kusuma in a Story Forte founder campaign" width="800" height="1066" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="rc-body">
               <div class="rc-metric">684 → 32.1K</div>
@@ -460,7 +472,10 @@
 
           <article class="rc forte-rim rv">
             <div class="rc-media">
-              <img src="assets/case-3.jpg" alt="Marco Santoso in a Story Forte founder campaign" />
+              <picture>
+                <source srcset="assets/case-3.webp" type="image/webp" />
+                <img src="assets/case-3.jpg" alt="Marco Santoso in a Story Forte founder campaign" width="800" height="1066" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="rc-body">
               <div class="rc-metric">2K → 67K</div>
@@ -509,7 +524,7 @@
               </p>
             </div>
             <div class="tq-author">
-              <img src="assets/avatar-1.jpg" alt="Marco Santoso" />
+              <img src="assets/avatar-1.jpg" alt="Marco Santoso" width="160" height="160" loading="lazy" decoding="async" />
               <div>
                 <strong>Marco Santoso</strong>
                 <span>Founder, Kroma Roasters</span>
@@ -525,7 +540,7 @@
               </p>
             </div>
             <div class="tq-author">
-              <img src="assets/avatar-2.jpg" alt="Kenji Halim" />
+              <img src="assets/avatar-2.jpg" alt="Kenji Halim" width="160" height="160" loading="lazy" decoding="async" />
               <div>
                 <strong>Kenji Halim</strong>
                 <span>Managing Partner, Halim Hospitality</span>
@@ -544,7 +559,7 @@
               </p>
             </div>
             <div class="tq-author">
-              <img src="assets/avatar-3.jpg" alt="Clara Wijaya" />
+              <img src="assets/avatar-3.jpg" alt="Clara Wijaya" width="160" height="160" loading="lazy" decoding="async" />
               <div>
                 <strong>Clara Wijaya</strong>
                 <span>Founder &amp; CEO, Atelier Vela</span>
@@ -704,7 +719,7 @@
             </form>
 
             <div class="form-thanks" id="form-thanks" role="status" aria-live="polite">
-              <img src="assets/story-forte-logo.png" alt="Story Forte" class="form-thanks-logo" />
+              <img src="assets/story-forte-logo.png" alt="Story Forte" class="form-thanks-logo" width="432" height="249" loading="lazy" decoding="async" />
               <h3>Thank you.</h3>
               <p>
                 Your registration is with the Story Forte team, and we'll be in touch within one working day. In the meantime, see our work at <strong>@storyforte.id</strong>.
@@ -722,7 +737,7 @@
     <div class="wrap">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="assets/story-forte-logo.png" alt="Story Forte" />
+          <img src="assets/story-forte-logo.png" alt="Story Forte" width="432" height="249" loading="lazy" decoding="async" />
           <span>Story Forte · Jakarta, Indonesia</span>
         </div>
         <a href="#apply" class="footer-handle">@storyforte.id</a>
@@ -731,6 +746,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

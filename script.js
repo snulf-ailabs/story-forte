@@ -2,39 +2,59 @@
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. Scroll Reveal Observer (.rv -> .rv-in)
+     1. Scroll Reveal Observer (.rv -> .rv-in) — zero layout thrashing
      ------------------------------------------------------------------------ */
-  const revealEls = Array.from(document.querySelectorAll(".rv"));
-
-  function revealAboveFold() {
-    const cutoff = window.innerHeight + 120;
-    revealEls.forEach((el) => {
-      if (!el.classList.contains("rv-in")) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= cutoff) {
-          el.classList.add("rv-in");
-        }
-      }
-    });
-  }
+  const pendingReveal = new Set(document.querySelectorAll(".rv"));
 
   if ("IntersectionObserver" in window) {
+    let revealTicking = false;
+
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("rv-in");
+            pendingReveal.delete(entry.target);
             revealObs.unobserve(entry.target);
           }
         });
+        if (pendingReveal.size === 0) {
+          window.removeEventListener("scroll", onRevealScroll);
+        }
       },
       { threshold: 0.05, rootMargin: "120px 0px 120px 0px" }
     );
-    revealEls.forEach((el) => revealObs.observe(el));
+
+    function revealAboveFold() {
+      revealTicking = false;
+      const cutoff = window.innerHeight + 120;
+      pendingReveal.forEach((el) => {
+        if (el.getBoundingClientRect().top <= cutoff) {
+          el.classList.add("rv-in");
+          pendingReveal.delete(el);
+          revealObs.unobserve(el);
+        }
+      });
+      if (pendingReveal.size === 0) {
+        window.removeEventListener("scroll", onRevealScroll);
+      }
+    }
+
+    function onRevealScroll() {
+      if (!revealTicking) {
+        revealTicking = true;
+        window.requestAnimationFrame(revealAboveFold);
+      }
+    }
+
+    pendingReveal.forEach((el) => revealObs.observe(el));
     revealAboveFold();
-    window.addEventListener("scroll", revealAboveFold, { passive: true });
+    if (pendingReveal.size > 0) {
+      window.addEventListener("scroll", onRevealScroll, { passive: true });
+    }
   } else {
-    revealEls.forEach((el) => el.classList.add("rv-in"));
+    pendingReveal.forEach((el) => el.classList.add("rv-in"));
+    pendingReveal.clear();
   }
 
   /* ------------------------------------------------------------------------
@@ -315,6 +335,11 @@
       link.addEventListener("focus", () => {
         hoveredNavLink = link;
         moveNavIndicator(link);
+      });
+      link.addEventListener("click", () => {
+        hoveredNavLink = null;
+        moveNavIndicator(link);
+        link.blur();
       });
     });
 
