@@ -46,7 +46,8 @@
   const spyTargets = desktopNavLinks
     .map((link) => {
       const id = (link.getAttribute("href") || "").replace(/^#/, "");
-      const el = id ? document.getElementById(id) : null;
+      const targetId = id === "faq" ? "apply" : id;
+      const el = targetId ? document.getElementById(targetId) : null;
       return el ? { link, el } : null;
     })
     .filter(Boolean);
@@ -67,14 +68,21 @@
     }
 
     if (spyTargets.length) {
-      const anchorOffset = window.innerHeight * 0.34;
+      const atBottom = docHeight > 0 && scrollY >= docHeight - 40;
+      const anchorOffset = window.innerHeight * 0.36;
       let activeItem = null;
-      for (let i = 0; i < spyTargets.length; i++) {
-        const rect = spyTargets[i].el.getBoundingClientRect();
-        if (rect.top <= anchorOffset) {
-          activeItem = spyTargets[i];
+
+      if (atBottom) {
+        activeItem = spyTargets[spyTargets.length - 1];
+      } else {
+        for (let i = 0; i < spyTargets.length; i++) {
+          const rect = spyTargets[i].el.getBoundingClientRect();
+          if (rect.top <= anchorOffset) {
+            activeItem = spyTargets[i];
+          }
         }
       }
+
       desktopNavLinks.forEach((link) => {
         const isActive = activeItem && activeItem.link === link;
         link.classList.toggle("is-active", Boolean(isActive));
@@ -167,170 +175,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Vertical Founder Reels (Play / Pause / Captions / Progress)
-     ------------------------------------------------------------------------ */
-  const reelScripts = [
-    [
-      "“For six years I thought great operations would speak for themselves.”",
-      "“Then I watched louder competitors win the partnerships we deserved.”",
-      "“Story Forte turned our real lessons into 60-second films — in 4 hours a month.”"
-    ],
-    [
-      "“We spent millions on ads before anyone knew who actually built the brand.”",
-      "“Once we started telling our real story, buyers arrived already trusting us.”",
-      "“I never became an influencer — I just became impossible to overlook.”"
-    ]
-  ];
-
-  const reelCards = Array.from(document.querySelectorAll(".reel"));
-  const reelTimers = new Map();
-
-  function stopReel(card) {
-    card.classList.remove("is-playing");
-    const timer = reelTimers.get(card);
-    if (timer) {
-      clearInterval(timer);
-      reelTimers.delete(card);
-    }
-    const playIcon = card.querySelector(".icon-play");
-    const pauseIcon = card.querySelector(".icon-pause");
-    const progressBarEl = card.querySelector(".reel-progress-bar");
-    const playBtn = card.querySelector("[data-action='toggle-play']");
-    if (playIcon) playIcon.style.display = "";
-    if (pauseIcon) pauseIcon.style.display = "none";
-    if (progressBarEl) progressBarEl.style.width = "0%";
-    if (playBtn) playBtn.setAttribute("aria-label", "Play story preview");
-  }
-
-  function startReel(card) {
-    reelCards.forEach((other) => {
-      if (other !== card) stopReel(other);
-    });
-
-    const idx = Number(card.dataset.reel || 0);
-    const lines = reelScripts[idx] || reelScripts[0];
-    const subtitleEl = card.querySelector(".reel-subtitle");
-    const progressBarEl = card.querySelector(".reel-progress-bar");
-    const playIcon = card.querySelector(".icon-play");
-    const pauseIcon = card.querySelector(".icon-pause");
-    const playBtn = card.querySelector("[data-action='toggle-play']");
-
-    card.classList.add("is-playing");
-    if (playIcon) playIcon.style.display = "none";
-    if (pauseIcon) pauseIcon.style.display = "";
-    if (playBtn) playBtn.setAttribute("aria-label", "Pause story preview");
-
-    let elapsed = 0;
-    const totalMs = 9600;
-    const tickMs = 120;
-
-    function updateFrame() {
-      const pct = Math.min(100, (elapsed / totalMs) * 100);
-      if (progressBarEl) progressBarEl.style.width = pct + "%";
-      const lineIdx = Math.min(lines.length - 1, Math.floor((elapsed / totalMs) * lines.length));
-      if (subtitleEl) subtitleEl.textContent = lines[lineIdx];
-    }
-
-    updateFrame();
-    const timer = setInterval(() => {
-      elapsed += tickMs;
-      if (elapsed >= totalMs) {
-        elapsed = 0;
-      }
-      updateFrame();
-    }, tickMs);
-    reelTimers.set(card, timer);
-  }
-
-  reelCards.forEach((card) => {
-    const screen = card.querySelector(".screen");
-    const playBtn = card.querySelector("[data-action='toggle-play']");
-    const soundBtn = card.querySelector("[data-action='toggle-sound']");
-
-    function togglePlay(e) {
-      if (e) e.stopPropagation();
-      if (card.classList.contains("is-playing")) {
-        stopReel(card);
-      } else {
-        startReel(card);
-      }
-    }
-
-    if (playBtn) playBtn.addEventListener("click", togglePlay);
-    if (screen) {
-      screen.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        togglePlay(e);
-      });
-    }
-
-    if (soundBtn) {
-      soundBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const pressed = soundBtn.getAttribute("aria-pressed") === "true";
-        soundBtn.setAttribute("aria-pressed", String(!pressed));
-        const mutedIcon = soundBtn.querySelector(".icon-muted");
-        const unmutedIcon = soundBtn.querySelector(".icon-unmuted");
-        if (mutedIcon) mutedIcon.style.display = pressed ? "" : "none";
-        if (unmutedIcon) unmutedIcon.style.display = pressed ? "none" : "";
-        if (!card.classList.contains("is-playing")) {
-          startReel(card);
-        }
-      });
-    }
-  });
-
-  /* Mobile Carousel Pagination Sync for Hero Reels */
-  const heroReels = document.getElementById("hero-reels");
-  const reelDots = Array.from(document.querySelectorAll("[data-reel-dot]"));
-
-  if (heroReels && reelDots.length && reelCards.length) {
-    function setActiveDot(idx) {
-      reelDots.forEach((dot, i) => {
-        const active = i === idx;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-pressed", String(active));
-      });
-    }
-
-    reelDots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const idx = Number(dot.getAttribute("data-reel-dot") || 0);
-        const target = reelCards[idx];
-        if (target) {
-          const targetLeft = target.offsetLeft - (heroReels.clientWidth - target.offsetWidth) / 2;
-          heroReels.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-          setActiveDot(idx);
-        }
-      });
-    });
-
-    let carouselTimer = null;
-    heroReels.addEventListener(
-      "scroll",
-      () => {
-        if (carouselTimer) clearTimeout(carouselTimer);
-        carouselTimer = setTimeout(() => {
-          const trackCenter = heroReels.scrollLeft + heroReels.clientWidth / 2;
-          let closestIdx = 0;
-          let minDist = Infinity;
-          reelCards.forEach((card, i) => {
-            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-            const dist = Math.abs(trackCenter - cardCenter);
-            if (dist < minDist) {
-              minDist = dist;
-              closestIdx = i;
-            }
-          });
-          setActiveDot(closestIdx);
-        }, 60);
-      },
-      { passive: true }
-    );
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Service Tier CTA -> Auto-Select Dropdown, Pulse & Smooth Scroll
+     5. Service Tier CTA -> Auto-Select Dropdown, Pulse & Smooth Scroll
      ------------------------------------------------------------------------ */
   const serviceSelect = document.getElementById("service-select");
   const leadFormWrap = document.getElementById("lead-form");
@@ -352,7 +197,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Client Registration Form Validation & Submission Feedback
+     6. Client Registration Form Validation & Submission Feedback
      ------------------------------------------------------------------------ */
   const form = document.getElementById("registration-form");
   const thanks = document.getElementById("form-thanks");
@@ -428,7 +273,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Mobile Sticky Bottom CTA: Show After Hero, Hide Near Registration Form
+     7. Mobile Sticky Bottom CTA: Show After Hero, Hide Near Registration Form
      ------------------------------------------------------------------------ */
   const mobileSticky = document.getElementById("mobile-sticky");
   const heroCta = document.getElementById("hero-cta-btn");

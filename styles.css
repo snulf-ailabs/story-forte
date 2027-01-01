@@ -86,6 +86,13 @@ body {
   color: #ffffff;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 /* ==========================================================================
    Atmospheric Brand Stage (Warm Top-Left Glow, Cinema Light Rays, Corner Lattice)
    ========================================================================== */
@@ -1609,9 +1616,10 @@ section {
 }
 
 .sv-sub {
-  font-size: 15.5px;
-  line-height: 1.46;
+  font-size: 15px;
+  line-height: 1.48;
   color: var(--fg-soft);
+  text-wrap: balance;
 }
 
 .sv-divider {
@@ -1641,7 +1649,7 @@ section {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.42;
   color: rgba(255, 250, 240, 0.90);
 }
@@ -1654,14 +1662,14 @@ section {
 
 .free-pill {
   display: inline-block;
-  padding: 2px 7px;
-  margin-right: 6px;
-  border-radius: 6px;
+  padding: 1.5px 6px;
+  margin-right: 5px;
+  border-radius: 5px;
   background: var(--gold);
   color: #080604;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   vertical-align: 1px;
 }
 
@@ -1818,13 +1826,13 @@ section {
 }
 
 .logos-grid {
-  max-width: 960px;
+  max-width: 920px;
   margin-inline: auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  gap: 24px 40px;
+  justify-items: center;
+  gap: 28px 20px;
 }
 
 .logo-item {
@@ -1832,6 +1840,7 @@ section {
   user-select: none;
   transition: color 0.25s ease, transform 0.25s var(--ease-out);
   line-height: 1;
+  text-align: center;
 }
 
 .logo-item:hover {
@@ -1859,14 +1868,15 @@ section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+  align-items: stretch;
 }
 
 .tq {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  padding: 28px;
+  gap: 20px;
+  padding: 26px 26px 24px;
   border-radius: var(--radius-card);
   background: var(--card-surface);
   backdrop-filter: blur(18px);
@@ -1882,24 +1892,24 @@ section {
 .tq-mark {
   display: block;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 40px;
+  font-size: 38px;
   line-height: 0.72;
   color: var(--gold);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   user-select: none;
 }
 
 .tq-quote {
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.56;
   color: #ffffff;
   letter-spacing: -0.01em;
 }
 
 .tq-translation {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.45;
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.44;
   font-style: italic;
   color: var(--gold);
   opacity: 0.85;
@@ -1909,7 +1919,7 @@ section {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding-top: 16px;
+  padding-top: 15px;
   border-top: 1px solid rgba(244, 200, 106, 0.16);
 }
 
@@ -1952,6 +1962,8 @@ section {
 }
 
 .apply-copy {
+  position: sticky;
+  top: 96px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2391,6 +2403,10 @@ footer {
   .apply-grid {
     grid-template-columns: 1fr;
   }
+
+  .apply-copy {
+    position: static;
+  }
 }
 
 @media (max-width: 860px) {
@@ -2449,6 +2465,10 @@ footer {
     font-size: 16px;
   }
 
+  section {
+    padding-block: clamp(68px, 11vw, 96px);
+  }
+
   .hero h1 {
     font-size: clamp(32px, 8.8vw, 44px);
     line-height: 1.12;
@@ -2491,65 +2511,62 @@ footer {
     height: 18px;
   }
 
-  .pair {
-    gap: 8px;
+  /* Symmetrical 2x8 Mobile Logos Grid (Zero Orphans) */
+  .logos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
   }
 
-  .pair .x,
-  .pair .y {
-    padding: 14px 14px;
-    font-size: 13.5px;
-  }
+  .lm-sans { font-size: 17px; }
+  .lm-caps { font-size: 12.5px; letter-spacing: 0.2em; }
+  .lm-serif { font-size: 18px; }
+  .lm-mono { font-size: 13.5px; }
+  .lm-dot { font-size: 16px; }
+  .lm-thin { font-size: 17px; }
 
-  .pair .y {
-    border-radius: 20px;
-  }
-
-  .pair .but {
-    font-size: 12.5px;
-    padding-inline: 2px;
-  }
-
+  /* Roomier Mobile Framework Cycle */
   .cycle {
-    column-gap: 16px;
-    row-gap: 24px;
+    column-gap: 26px;
+    row-gap: 26px;
   }
 
   .circle {
-    width: clamp(142px, 41vw, 166px);
-    height: clamp(142px, 41vw, 166px);
-    padding: 14px;
+    width: clamp(132px, 38vw, 152px);
+    height: clamp(132px, 38vw, 152px);
+    padding: 14px 12px;
     gap: 3px;
   }
 
   .circle-glyph {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .circle h3 {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .circle p {
-    font-size: 10.5px;
-    line-height: 1.26;
+    font-size: 10px;
+    line-height: 1.28;
+    max-width: 17ch;
   }
 
   .circle .output-tag {
-    font-size: 9px;
+    font-size: 8.5px;
+    margin-bottom: 2px;
   }
 
   .arrow svg {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
   }
 
   .a23 {
-    right: 16%;
+    right: 14%;
   }
 
   .a31 {
-    left: 16%;
+    left: 14%;
   }
 
   .row2 {
@@ -2562,10 +2579,53 @@ footer {
   }
 }
 
+@media (max-width: 640px) {
+  /* Crisp Stacked Vertical Problem Pairs on Mobile */
+  .xy {
+    gap: 22px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pair .x {
+    padding: 17px 20px;
+    border-radius: 16px;
+    font-size: 15.5px;
+    text-align: center;
+  }
+
+  .pair .but {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    padding-block: 1px;
+  }
+
+  .pair .but::before,
+  .pair .but::after {
+    content: "";
+    height: 1px;
+    width: 36px;
+    background: linear-gradient(90deg, transparent, rgba(244, 200, 106, 0.42), transparent);
+  }
+
+  .pair .y {
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
 @media (max-width: 580px) {
   .hero {
-    padding-top: 26px;
-    padding-bottom: 58px;
+    padding-top: 24px;
+    padding-bottom: 54px;
   }
 
   .hero h1 {
@@ -2628,61 +2688,16 @@ footer {
     line-height: 1.32;
   }
 
-  /* Neat Mobile Horizontal Snap-Scroll Reel Carousel */
-  .reels {
-    display: flex;
-    justify-content: flex-start;
-    width: calc(100% + 44px);
-    max-width: calc(100% + 44px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 14px;
-    padding: 4px 22px 10px;
-    margin-inline: -22px;
+  .partner-card {
+    border-radius: 20px;
   }
 
-  .reels::-webkit-scrollbar {
-    display: none;
+  .field label {
+    font-size: 13.5px;
   }
 
-  .reel {
-    flex: 0 0 76%;
-    max-width: 288px;
-    scroll-snap-align: center;
-    padding: 7px;
-    border-radius: 28px;
-  }
-
-  .reel-stagger {
-    margin-top: 0;
-  }
-
-  .reel .screen {
-    border-radius: 22px;
-  }
-
-  .reel-hook {
-    top: 24px;
-    left: 14px;
-    right: 14px;
-    font-size: 14.5px;
-    line-height: 1.22;
-  }
-
-  .reel-dots {
-    display: flex;
-  }
-
-  .video-play-center {
-    width: 50px;
-    height: 50px;
-  }
-
-  .reel.is-playing .video-play-center,
-  .video-sound {
-    width: 38px;
-    height: 38px;
+  .field label .opt {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }
