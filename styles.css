@@ -1378,6 +1378,396 @@ section {
 }
 
 /* ==========================================================================
+   Section 1.5: Client Success Stories (Exact Photo Design + Brand System)
+   ========================================================================== */
+.client-success {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(56px, 6.5vw, 92px);
+  padding-bottom: clamp(64px, 7.5vw, 108px);
+}
+
+.cs-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 42% at 22% 68%, rgba(214, 162, 68, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 44% at 78% 66%, rgba(244, 200, 106, 0.18) 0%, transparent 72%);
+}
+
+.client-success .wrap {
+  position: relative;
+  max-width: 1140px;
+}
+
+.cs-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.cs-head .forte-brand-row {
+  margin-bottom: 10px;
+}
+
+.cs-head h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em 0.32em;
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.cs-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.06em 0.28em 0.1em;
+  border-radius: 14px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(56, 48, 38, 0.90) 0%, rgba(16, 13, 10, 0.95) 100%);
+  border: 1.5px solid rgba(251, 226, 164, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.42),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.56);
+}
+
+.cs-head-mid {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.cs-underline {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: #ffffff;
+  padding-bottom: 6px;
+}
+
+.cs-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.96) 35%,
+    var(--gold-bright) 50%,
+    rgba(255, 255, 255, 0.96) 65%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  background-size: 240% 100%;
+  box-shadow: 0 0 16px rgba(244, 200, 106, 0.42);
+  animation: underlineShimmer 5.5s ease-in-out infinite;
+}
+
+/* 3-Column Transformation Showcase mirroring Client_Success_1.jpg */
+.cs-showcase {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(190px, 0.72fr) minmax(0, 1.36fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "before meta after"
+    "before arrow after";
+  align-items: start;
+  column-gap: clamp(8px, 1.2vw, 18px);
+}
+
+.cs-phone {
+  position: relative;
+  width: 100%;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.cs-phone:hover {
+  transform: translateY(-4px);
+}
+
+.cs-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+
+.cs-phone--before {
+  grid-area: before;
+}
+
+.cs-phone--after {
+  grid-area: after;
+}
+
+.cs-meta {
+  grid-area: meta;
+  padding-top: clamp(22px, 3.4vw, 48px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.cs-meta h3 {
+  font-size: clamp(23px, 2.55vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cs-meta p {
+  font-size: clamp(13px, 1.22vw, 16.5px);
+  line-height: 1.42;
+  color: rgba(255, 250, 240, 0.88);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.cs-meta p strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cs-arrow {
+  grid-area: arrow;
+  align-self: start;
+  justify-self: center;
+  margin-top: clamp(24px, 4.2vw, 56px);
+  color: var(--gold);
+  filter: drop-shadow(0 0 18px rgba(244, 200, 106, 0.45));
+  animation: csArrowPulse 2.6s ease-in-out infinite;
+}
+
+.cs-arrow svg {
+  display: block;
+  width: clamp(54px, 5.4vw, 82px);
+  height: auto;
+}
+
+@keyframes csArrowPulse {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+/* Subtle Luminous Hairline Divider between Client Success Stories */
+.cs-divider {
+  width: min(76%, 720px);
+  height: 1px;
+  margin: clamp(54px, 6.5vw, 88px) auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 200, 106, 0.34) 50%,
+    transparent 100%
+  );
+}
+
+/* Client Success Story 2: Willy Tan (Exact Client_Success_2.jpg Layout) */
+.cs-willy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(20px, 3.2vw, 48px);
+}
+
+.csw-media {
+  position: relative;
+  width: 100%;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.csw-media:hover {
+  transform: translateY(-4px);
+}
+
+.csw-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+
+.csw-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.2vw, 40px);
+}
+
+.csw-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(21px, 2.32vw, 33px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.csw-headline > span {
+  white-space: nowrap;
+}
+
+.csw-headline strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.csw-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 250, 240, 0.96);
+}
+
+.csw-headline .cs-underline {
+  padding-bottom: 5px;
+}
+
+.csw-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 470px;
+}
+
+.csw-origin {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 10px;
+}
+
+.csw-name {
+  font-size: clamp(28px, 3.1vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.csw-label {
+  font-size: clamp(16px, 1.55vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: rgba(255, 250, 240, 0.92);
+  letter-spacing: -0.015em;
+}
+
+.csw-label em {
+  font-style: italic;
+  color: #ffffff;
+}
+
+.cs-pill--metric {
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.05;
+  padding: 0.24em 0.42em 0.28em;
+  border-radius: 16px;
+}
+
+.csw-result-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: -12px;
+}
+
+.csw-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.csw-views-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.csw-view-badge {
+  position: absolute;
+  right: -18px;
+  bottom: -12px;
+  padding: 4px 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(206, 160, 68, 0.96) 0%, rgba(138, 102, 34, 0.98) 100%);
+  border: 1px solid rgba(251, 226, 164, 0.78);
+  color: #ffffff;
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  transform: rotate(-8deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.55),
+    0 6px 20px rgba(244, 200, 106, 0.32);
+}
+
+.csw-view-badge::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -80%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 238, 0.6) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  animation: badgeGlint 5.6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+.csw-curve-arrow {
+  color: rgba(255, 250, 240, 0.92);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 12px rgba(244, 200, 106, 0.32));
+}
+
+.csw-curve-arrow svg {
+  display: block;
+  width: clamp(58px, 5.8vw, 84px);
+  height: auto;
+}
+
+/* ==========================================================================
    Section 2: Problem Matrix & Positioning Bridge
    ========================================================================== */
 .problem-head {
@@ -2628,6 +3018,8 @@ footer {
   .rv,
   .hero-enter,
   .hero h1 .brand-underline::after,
+  .cs-underline::after,
+  .cs-arrow,
   .forte-underline::after,
   .founders-halo,
   .fk-badge::after {
@@ -2637,7 +3029,8 @@ footer {
     transition: none;
     animation: none;
   }
-  .fk-badge::after {
+  .fk-badge::after,
+  .csw-view-badge::after {
     display: none;
   }
 }
@@ -2898,6 +3291,131 @@ footer {
 
   .hero-stat + .hero-stat::before {
     display: none;
+  }
+
+  /* Mobile Client Success Stories (Readable Vertical Before -> After Stack) */
+  .cs-head h2 {
+    font-size: clamp(26px, 7.2vw, 34px);
+    gap: 0.22em 0.28em;
+  }
+
+  .cs-pill {
+    border-radius: 10px;
+  }
+
+  .cs-showcase {
+    margin-top: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "meta"
+      "before"
+      "arrow"
+      "after";
+    row-gap: 16px;
+    justify-items: center;
+  }
+
+  .cs-meta {
+    padding-top: 0;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .cs-meta h3 {
+    font-size: clamp(28px, 7.8vw, 34px);
+  }
+
+  .cs-meta p {
+    font-size: 15px;
+    max-width: 30ch;
+  }
+
+  .cs-phone {
+    max-width: 420px;
+  }
+
+  .cs-arrow {
+    margin-top: 2px;
+    margin-bottom: 2px;
+    animation: none;
+  }
+
+  .cs-arrow svg {
+    width: 44px;
+    transform: rotate(90deg);
+  }
+
+  .cs-divider {
+    margin: 44px auto;
+  }
+
+  .cs-willy {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 26px;
+    justify-items: center;
+  }
+
+  .csw-copy {
+    order: -1;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .csw-headline {
+    align-items: center;
+    text-align: center;
+    font-size: clamp(21px, 6vw, 28px);
+  }
+
+  .csw-headline > span {
+    white-space: normal;
+  }
+
+  .csw-media {
+    max-width: 420px;
+  }
+
+  .csw-journey {
+    max-width: 340px;
+    gap: 10px;
+  }
+
+  .csw-origin {
+    align-self: flex-end;
+    align-items: flex-end;
+    text-align: right;
+    gap: 6px;
+  }
+
+  .csw-name {
+    font-size: 30px;
+  }
+
+  .csw-label {
+    font-size: 16px;
+  }
+
+  .cs-pill--metric {
+    font-size: 30px;
+  }
+
+  .csw-result-row {
+    margin-top: -6px;
+    gap: 16px;
+  }
+
+  .csw-view-badge {
+    font-size: 14px;
+    padding: 3px 11px;
+    right: -14px;
+    bottom: -10px;
+  }
+
+  .csw-curve-arrow svg {
+    width: 60px;
   }
 
   h2 {
