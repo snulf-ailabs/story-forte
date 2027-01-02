@@ -63,7 +63,7 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 84px;
   overscroll-behavior-y: none;
   background: var(--bg-deep);
   color: var(--fg);
@@ -88,10 +88,6 @@ body {
   color: var(--fg);
   position: relative;
   overflow-x: hidden;
-}
-
-picture {
-  display: block;
 }
 
 a,
@@ -1179,10 +1175,46 @@ section {
   -webkit-touch-callout: none;
 }
 
+.founder-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.founder-hotspot--left {
+  left: 4%;
+  top: 2%;
+  width: 49%;
+  height: 96%;
+  border-radius: 28% 28% 12px 12px;
+}
+
+.founder-hotspot--right {
+  left: 53%;
+  top: 2%;
+  width: 45%;
+  height: 96%;
+  border-radius: 28% 28% 12px 12px;
+}
+
+.founder-hotspot:focus-visible {
+  outline: none;
+}
+
+.founder-hotspot--left:focus-visible ~ .founder-tag--left,
+.founder-hotspot--right:focus-visible ~ .founder-tag--right {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .founder-tag {
   position: absolute;
   bottom: 10px;
-  z-index: 2;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1208,6 +1240,15 @@ section {
     box-shadow 0.28s ease,
     background-color 0.28s ease,
     transform 0.28s var(--ease-out);
+}
+
+.founder-tag.is-link {
+  cursor: pointer;
+}
+
+.founder-tag.is-link:active {
+  transform: scale(0.97);
+  border-color: rgba(244, 200, 106, 0.72);
 }
 
 .founder-tag::before {
@@ -1236,7 +1277,11 @@ section {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .founder-tag:hover {
+  .founder-tag:hover,
+  .founder-hotspot--left:hover ~ .founder-tag--left,
+  .founder-hotspot--right:hover ~ .founder-tag--right,
+  .founders-portrait.is-priska-hover .founder-tag--left,
+  .founders-portrait.is-eric-hover .founder-tag--right {
     background: rgba(14, 11, 7, 0.90);
     border-color: rgba(244, 200, 106, 0.66);
     box-shadow:
@@ -1245,13 +1290,21 @@ section {
     transform: translateY(-2px);
   }
 
-  .founder-tag:hover::before {
+  .founder-tag:hover::before,
+  .founder-hotspot--left:hover ~ .founder-tag--left::before,
+  .founder-hotspot--right:hover ~ .founder-tag--right::before,
+  .founders-portrait.is-priska-hover .founder-tag--left::before,
+  .founders-portrait.is-eric-hover .founder-tag--right::before {
     transform: scale(1.25);
     box-shadow: 0 0 10px rgba(251, 226, 164, 0.95);
   }
 
-  .founder-tag:hover .founder-role {
-    max-width: 96px;
+  .founder-tag:hover .founder-role,
+  .founder-hotspot--left:hover ~ .founder-tag--left .founder-role,
+  .founder-hotspot--right:hover ~ .founder-tag--right .founder-role,
+  .founders-portrait.is-priska-hover .founder-tag--left .founder-role,
+  .founders-portrait.is-eric-hover .founder-tag--right .founder-role {
+    max-width: 112px;
     opacity: 1;
     margin-left: 1px;
   }
@@ -2677,6 +2730,576 @@ section {
 }
 
 /* ==========================================================================
+   Section 5.5: Story Forte Winning Team Package (CT+, CT, CTR)
+   ========================================================================== */
+.wtp-section {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(48px, 5.2vw, 76px);
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+
+/* Warm Molten-Gold Ambient Blooms Behind the Frosted Package Cards */
+.wtp-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 28% at 24% 34%, rgba(244, 196, 94, 0.24) 0%, rgba(196, 144, 52, 0.08) 46%, transparent 74%),
+    radial-gradient(ellipse 34% 32% at 68% 82%, rgba(244, 196, 94, 0.22) 0%, rgba(186, 134, 48, 0.08) 48%, transparent 75%),
+    radial-gradient(ellipse 36% 34% at 88% 86%, rgba(232, 180, 78, 0.26) 0%, rgba(164, 118, 42, 0.09) 46%, transparent 74%),
+    radial-gradient(ellipse 26% 26% at 96% 18%, rgba(244, 200, 106, 0.18) 0%, transparent 72%);
+}
+
+.wtp-section .wrap {
+  position: relative;
+  max-width: 1140px;
+}
+
+.wtp-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(24px, 2.8vw, 38px);
+}
+
+.wtp-head .forte-brand-row {
+  margin-bottom: 6px;
+}
+
+.wtp-head h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(24px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.wtp-line {
+  display: block;
+}
+
+.wtp-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.wtp-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.96) 35%,
+    var(--gold-bright) 50%,
+    rgba(255, 255, 255, 0.96) 65%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  background-size: 240% 100%;
+  box-shadow: 0 0 14px rgba(244, 200, 106, 0.36);
+  animation: underlineShimmer 5.5s ease-in-out infinite;
+}
+
+.wtp-italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.wtp-bold {
+  font-weight: 700;
+}
+
+.wtp-brand {
+  font-weight: 700;
+  background: linear-gradient(180deg, #fae0a4 0%, #d9ae62 56%, #b5893e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wtp-head h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* 3 Frosted Glass Package Cards Matching Exact Slide Proportions */
+.wtp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.12fr) minmax(0, 0.94fr);
+  gap: clamp(16px, 1.9vw, 24px);
+  align-items: stretch;
+}
+
+.wtp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.2vw, 28px) clamp(20px, 2vw, 26px) clamp(18px, 1.8vw, 22px);
+  border-radius: 24px;
+  background: linear-gradient(
+    158deg,
+    rgba(72, 66, 56, 0.44) 0%,
+    rgba(16, 14, 11, 0.88) 32%,
+    rgba(6, 5, 4, 0.94) 72%,
+    rgba(52, 45, 34, 0.46) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 250, 238, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.34),
+    inset 0 -1px 0 rgba(244, 200, 106, 0.14),
+    0 24px 56px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Soft Inner Frosted Specular Rim Echoing the Uploaded Slide */
+.wtp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 40% at 22% 0%, rgba(255, 252, 244, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 34% at 80% 100%, rgba(244, 200, 106, 0.11) 0%, transparent 68%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wtp-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(244, 200, 106, 0.66);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 244, 0.44),
+      inset 0 -1px 0 rgba(244, 200, 106, 0.28),
+      0 28px 64px rgba(0, 0, 0, 0.72),
+      0 0 34px rgba(244, 200, 106, 0.14);
+  }
+
+  .wtp-card:hover .wtp-check {
+    color: var(--gold-bright);
+  }
+}
+
+.wtp-card-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 16px);
+  margin-bottom: clamp(22px, 2.4vw, 30px);
+}
+
+.wtp-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(72px, 6.8vw, 88px);
+  height: clamp(54px, 5vw, 64px);
+  padding: 0 12px;
+  border-radius: 13px;
+  background: linear-gradient(
+    180deg,
+    rgba(112, 106, 98, 0.66) 0%,
+    rgba(48, 44, 39, 0.88) 54%,
+    rgba(30, 27, 22, 0.96) 100%
+  );
+  border: 1.5px solid rgba(255, 252, 244, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.46);
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.wtp-subtitle {
+  font-size: clamp(13.5px, 1.18vw, 16px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0;
+}
+
+/* CT+ Dual-Column Feature Grid */
+.wtp-list-cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+  gap: 14px clamp(14px, 1.5vw, 20px);
+  align-items: start;
+}
+
+.wtp-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 19px);
+}
+
+.wtp-list li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  font-size: clamp(12.2px, 1.05vw, 13.8px);
+  line-height: 1.44;
+  color: rgba(255, 252, 246, 0.92);
+}
+
+.wtp-list li strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.wtp-roles {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: rgba(255, 250, 240, 0.86);
+}
+
+.wtp-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.wtp-check svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.wtp-footnote {
+  position: relative;
+  margin-top: auto;
+  padding-top: clamp(22px, 2.4vw, 30px);
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(255, 250, 240, 0.72);
+}
+
+/* ==========================================================================
+   Section 5.6: Founder — Priska Dyra (Exact Slide Layout + Brand System)
+   ========================================================================== */
+.fpriska-section {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(50px, 5.6vw, 80px);
+  padding-bottom: clamp(40px, 4.5vw, 62px);
+}
+
+.fpriska-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 48% at 6% 18%, rgba(232, 180, 74, 0.22) 0%, rgba(164, 118, 40, 0.07) 44%, transparent 74%),
+    radial-gradient(ellipse 38% 42% at 88% 24%, rgba(244, 200, 106, 0.20) 0%, rgba(186, 134, 48, 0.06) 46%, transparent 74%),
+    radial-gradient(ellipse 36% 34% at 82% 84%, rgba(214, 162, 68, 0.14) 0%, transparent 72%);
+}
+
+.fpriska-section .wrap {
+  position: relative;
+  max-width: 1140px;
+}
+
+.fpriska-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.86fr);
+  align-items: center;
+  column-gap: clamp(28px, 3.6vw, 54px);
+}
+
+.fpriska-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.fpriska-left .forte-brand-row {
+  margin-bottom: clamp(20px, 2.6vw, 32px);
+}
+
+.fpriska-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(30px, 3.65vw, 50px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+
+.fpriska-line-top em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.fpriska-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.fpriska-underline strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fpriska-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.96) 35%,
+    var(--gold-bright) 50%,
+    rgba(255, 255, 255, 0.96) 65%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  background-size: 240% 100%;
+  box-shadow: 0 0 16px rgba(244, 200, 106, 0.38);
+  animation: underlineShimmer 5.5s ease-in-out infinite;
+}
+
+/* 2x2 Frosted Rim-Lit Credential Cards Mirroring Uploaded Slide */
+.fpriska-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+}
+
+.fpriska-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(98px, 10.2vw, 124px);
+  padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(10, 9, 7, 0.94) 36%, rgba(44, 40, 34, 0.72) 100%);
+  border: 1px solid rgba(255, 250, 238, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 22px rgba(255, 250, 240, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.56);
+  transition:
+    transform 0.32s var(--ease-out),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fpriska-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(244, 200, 106, 0.68);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 244, 0.50),
+      inset 0 -1px 0 rgba(244, 200, 106, 0.28),
+      inset 0 0 24px rgba(244, 200, 106, 0.09),
+      0 22px 46px rgba(0, 0, 0, 0.66);
+  }
+}
+
+.fpriska-card p {
+  margin: 0;
+  font-size: clamp(13.5px, 1.24vw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: rgba(255, 252, 246, 0.94);
+}
+
+.fpriska-card strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fpriska-card em {
+  font-style: italic;
+  color: #ffffff;
+}
+
+.fpriska-num {
+  display: inline-block;
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid rgba(255, 252, 244, 0.88);
+  color: #ffffff;
+}
+
+/* Right Column: Untouched @priskadyra iPhone + 3 Golden Viral Cards */
+.fpriska-media {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fpriska-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.68));
+  transition: transform 0.45s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fpriska-media:hover img {
+    transform: translateY(-4px);
+  }
+}
+
+/* Soft bottom dissolve so the bottom edge of the phone melts seamlessly into obsidian */
+.fpriska-media::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -1px;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 4, 3, 0.88) 72%, #050403 100%);
+}
+
+/* Luminous Hairline Divider Connecting Both Founders */
+.founders-bio-divider {
+  width: min(72%, 720px);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 200, 106, 0.34) 50%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   Section 5.7: Founder — Eric W. Tjokrorahardjo (Exact Mirror Layout)
+   ========================================================================== */
+.feric-section {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(40px, 4.5vw, 62px);
+  padding-bottom: clamp(58px, 6.6vw, 94px);
+}
+
+.feric-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 44% at 78% 12%, rgba(232, 180, 74, 0.16) 0%, rgba(164, 118, 40, 0.06) 44%, transparent 74%),
+    radial-gradient(ellipse 42% 38% at 62% 84%, rgba(214, 162, 68, 0.18) 0%, rgba(146, 104, 34, 0.06) 48%, transparent 74%),
+    radial-gradient(ellipse 36% 36% at 22% 72%, rgba(244, 200, 106, 0.14) 0%, transparent 72%);
+}
+
+.feric-section .wrap {
+  position: relative;
+  max-width: 1140px;
+}
+
+.feric-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.18fr);
+  align-items: center;
+  column-gap: clamp(28px, 3.6vw, 54px);
+}
+
+.feric-media {
+  justify-self: start;
+}
+
+.feric-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(26px, 3.1vw, 42px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  margin-bottom: clamp(26px, 3.2vw, 40px);
+}
+
+.feric-headline strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.feric-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.fpriska-card--wide {
+  grid-column: 1 / -1;
+  justify-content: center;
+  text-align: center;
+  min-height: clamp(88px, 9vw, 112px);
+}
+
+.fpriska-card--wide p {
+  text-align: center;
+}
+
+/* ==========================================================================
    Section 6: FAQ & Client Registration Form
    ========================================================================== */
 .apply-grid {
@@ -3048,6 +3671,8 @@ footer {
   .hero-enter,
   .hero h1 .brand-underline::after,
   .cs-underline::after,
+  .wtp-underline::after,
+  .fpriska-underline::after,
   .cs-arrow,
   .forte-underline::after,
   .founders-halo,
@@ -3067,7 +3692,63 @@ footer {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 980px) {
+  .wtp-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .wtp-card {
+    padding: 24px 22px 20px;
+  }
+
+  .wtp-list li {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 900px) {
+  .fpriska-grid,
+  .feric-grid {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .feric-media {
+    order: 2;
+  }
+
+  .feric-right {
+    order: 1;
+  }
+
+  .fpriska-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fpriska-headline,
+  .feric-headline {
+    align-items: center;
+  }
+
+  .fpriska-card {
+    text-align: left;
+  }
+
+  .fpriska-card--wide {
+    text-align: center;
+  }
+
+  .fpriska-media {
+    justify-self: center;
+    max-width: 400px;
+  }
+
   .apply-grid {
     grid-template-columns: 1fr;
   }
@@ -3587,6 +4268,138 @@ footer {
   .principles li {
     font-size: 13px;
     padding: 7px 14px;
+  }
+
+  /* Mobile Story Forte Winning Team Package */
+  .wtp-section {
+    padding-top: 52px;
+    padding-bottom: 58px;
+  }
+
+  .wtp-head {
+    margin-bottom: 28px;
+  }
+
+  .wtp-head .forte-brand-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .wtp-head h2 {
+    font-size: clamp(23px, 6.2vw, 31px);
+    gap: 8px;
+    line-height: 1.24;
+  }
+
+  .wtp-underline {
+    padding-bottom: 4px;
+  }
+
+  .wtp-card {
+    padding: 22px 20px 18px;
+    border-radius: 20px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .wtp-card-head {
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .wtp-badge {
+    min-width: 74px;
+    height: 54px;
+    font-size: 24px;
+    border-radius: 12px;
+  }
+
+  .wtp-subtitle {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+
+  .wtp-list-cols {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .wtp-list {
+    gap: 13px;
+  }
+
+  .wtp-list li {
+    font-size: 13.8px;
+    line-height: 1.46;
+  }
+
+  .wtp-footnote {
+    padding-top: 20px;
+    font-size: 12px;
+  }
+
+  /* Mobile Founder — Priska Dyra & Eric W. Tjokrorahardjo Sections */
+  .fpriska-section,
+  .feric-section {
+    padding-top: 42px;
+    padding-bottom: 46px;
+  }
+
+  .fpriska-grid,
+  .feric-grid {
+    row-gap: 26px;
+  }
+
+  .fpriska-left .forte-brand-row {
+    margin-bottom: 18px;
+  }
+
+  .fpriska-headline {
+    font-size: clamp(28px, 7.6vw, 38px);
+    gap: 4px;
+    margin-bottom: 22px;
+  }
+
+  .feric-headline {
+    font-size: clamp(24px, 6.6vw, 33px);
+    gap: 4px;
+    margin-bottom: 22px;
+  }
+
+  .fpriska-underline {
+    padding-bottom: 8px;
+  }
+
+  .fpriska-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .fpriska-card {
+    min-height: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .fpriska-card--wide {
+    text-align: left;
+  }
+
+  .fpriska-card--wide p {
+    text-align: left;
+  }
+
+  .fpriska-card p {
+    font-size: 14.5px;
+    line-height: 1.44;
+  }
+
+  .fpriska-media {
+    max-width: 340px;
+  }
+
+  .fpriska-media img {
+    filter: none;
   }
 
   .row2 {

@@ -20,6 +20,7 @@
         });
         if (pendingReveal.size === 0) {
           window.removeEventListener("scroll", onRevealScroll);
+          window.removeEventListener("hashchange", onRevealScroll);
         }
       },
       { threshold: 0.05, rootMargin: "120px 0px 120px 0px" }
@@ -37,6 +38,7 @@
       });
       if (pendingReveal.size === 0) {
         window.removeEventListener("scroll", onRevealScroll);
+        window.removeEventListener("hashchange", onRevealScroll);
       }
     }
 
@@ -51,6 +53,7 @@
     revealAboveFold();
     if (pendingReveal.size > 0) {
       window.addEventListener("scroll", onRevealScroll, { passive: true });
+      window.addEventListener("hashchange", onRevealScroll, { passive: true });
     }
   } else {
     pendingReveal.forEach((el) => el.classList.add("rv-in"));
@@ -438,19 +441,27 @@
       scheduleHeroLight();
     });
 
-    // Founder pill hover shifts the studio rim backlight smoothly toward that founder
+    // Founder portrait hotspot & pill hover shifts the studio rim backlight smoothly toward that founder
     if (heroFounders) {
-      heroFounders.querySelectorAll(".founder-tag").forEach((tag) => {
-        tag.addEventListener("mouseenter", () => {
+      const foundersPortrait = heroFounders.querySelector(".founders-portrait");
+      heroFounders.querySelectorAll(".founder-tag, .founder-hotspot").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
           heroFounders.classList.add("is-focused");
           heroFounders.style.setProperty(
             "--halo-x",
-            tag.dataset.founder === "left" ? "34%" : "68%"
+            el.dataset.founder === "left" ? "34%" : "68%"
           );
+          if (foundersPortrait) {
+            foundersPortrait.classList.toggle("is-priska-hover", el.dataset.founder === "left");
+            foundersPortrait.classList.toggle("is-eric-hover", el.dataset.founder === "right");
+          }
         });
-        tag.addEventListener("mouseleave", () => {
+        el.addEventListener("mouseleave", () => {
           heroFounders.classList.remove("is-focused");
           heroFounders.style.setProperty("--halo-x", "52%");
+          if (foundersPortrait) {
+            foundersPortrait.classList.remove("is-priska-hover", "is-eric-hover");
+          }
         });
       });
     }
