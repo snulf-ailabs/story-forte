@@ -2391,13 +2391,6 @@ section {
   margin-block: 22px;
 }
 
-.sv-plus {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-
 .sv-list {
   list-style: none;
   padding: 0;
@@ -2412,9 +2405,40 @@ section {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14.5px;
-  line-height: 1.42;
-  color: rgba(255, 250, 240, 0.90);
+  font-size: 14.2px;
+  line-height: 1.46;
+  color: rgba(255, 250, 240, 0.88);
+}
+
+.sv-list li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cs-study-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.cs-study-metric strong {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.7vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.032em;
+  color: var(--gold);
+}
+
+.cs-study-metric span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
 }
 
 .sv-list svg {
@@ -2451,6 +2475,19 @@ section {
 .perk strong {
   color: var(--gold);
   font-weight: 600;
+}
+
+.perk-link {
+  color: var(--gold-bright);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(244, 200, 106, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.perk-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.85);
 }
 
 /* ==========================================================================
@@ -2499,11 +2536,6 @@ section {
     radial-gradient(120% 48% at 50% 0%, rgba(226, 178, 88, 0.16) 0%, transparent 65%),
     linear-gradient(180deg, transparent 62%, rgba(8, 6, 4, 0.72) 100%);
   pointer-events: none;
-}
-
-.rc-media picture {
-  width: 100%;
-  height: 100%;
 }
 
 .rc-media img {
@@ -3403,9 +3435,19 @@ section {
 .faq-answer {
   padding-bottom: 20px;
   font-size: 15px;
-  line-height: 1.56;
+  line-height: 1.6;
   color: var(--fg-soft);
   animation: faqReveal 0.32s ease-out;
+}
+
+.faq-answer strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.faq-answer em {
+  color: #ffffff;
+  font-style: italic;
 }
 
 @keyframes faqReveal {
@@ -3449,7 +3491,7 @@ section {
 
 /* Lead Registration Form */
 #lead-form {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 84px;
   padding: clamp(26px, 3.4vw, 38px);
   border-radius: var(--radius-card);
   background: var(--card-surface);
@@ -3802,9 +3844,29 @@ footer {
   .sv,
   .rc,
   .tq,
+  .faqp,
   #lead-form {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  .faqp {
+    padding: 4px 18px;
+  }
+
+  .faqp summary {
+    padding-block: 16px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .faq-answer {
+    font-size: 14.2px;
+    padding-bottom: 18px;
+  }
+
+  .cs-study-metric strong {
+    font-size: 28px;
   }
 
   /* Prevent iOS Safari auto-zoom on form field focus */

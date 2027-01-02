@@ -72,7 +72,10 @@
       const el = targetId ? document.getElementById(targetId) : null;
       return el ? { link, el } : null;
     })
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) =>
+      a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+    );
 
   let scrollTicking = false;
   function updateScrollUI() {
