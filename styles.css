@@ -3788,8 +3788,11 @@ footer {
     scroll-padding-top: 84px;
   }
 
-  /* Mobile GPU optimization: skip full-screen SVG turbulence & redundant opaque card blurs */
-  body::after {
+  /* Mobile GPU optimization & seamless transitions: rely on continuous .brand-stage backdrop */
+  body::after,
+  .wtp-ambient,
+  .fpriska-ambient,
+  .feric-ambient {
     display: none;
   }
 
