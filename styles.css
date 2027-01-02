@@ -1493,11 +1493,6 @@ section {
 .cs-phone {
   position: relative;
   width: 100%;
-  transition: transform 0.45s var(--ease-out);
-}
-
-.cs-phone:hover {
-  transform: translateY(-4px);
 }
 
 .cs-phone img {
@@ -1505,6 +1500,11 @@ section {
   width: 100%;
   height: auto;
   mix-blend-mode: lighten;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.cs-phone:hover img {
+  transform: translateY(-4px);
 }
 
 .cs-phone--before {
@@ -1599,11 +1599,6 @@ section {
 .csw-media {
   position: relative;
   width: 100%;
-  transition: transform 0.45s var(--ease-out);
-}
-
-.csw-media:hover {
-  transform: translateY(-4px);
 }
 
 .csw-media img {
@@ -1611,6 +1606,11 @@ section {
   width: 100%;
   height: auto;
   mix-blend-mode: lighten;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.csw-media:hover img {
+  transform: translateY(-4px);
 }
 
 .csw-copy {
