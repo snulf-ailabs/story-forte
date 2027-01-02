@@ -67,7 +67,9 @@
   const desktopNavLinks = Array.from(document.querySelectorAll("#desktop-nav a"));
   const spyTargets = desktopNavLinks
     .map((link) => {
-      const id = (link.getAttribute("href") || "").replace(/^#/, "");
+      const href = link.getAttribute("href") || "";
+      if (!href.startsWith("#")) return null;
+      const id = href.slice(1);
       const targetId = id === "faq" ? "apply" : id;
       const el = targetId ? document.getElementById(targetId) : null;
       return el ? { link, el } : null;
@@ -309,7 +311,7 @@
   // 8a. Gliding Gold Pill Indicator on Desktop Navbar
   const desktopNav = document.getElementById("desktop-nav");
   const navIndicator = document.getElementById("nav-indicator");
-  let activeNavLink = null;
+  let activeNavLink = desktopNav ? desktopNav.querySelector("a.is-active") : null;
   let hoveredNavLink = null;
 
   function moveNavIndicator(link) {
@@ -366,10 +368,19 @@
       () => moveNavIndicator(hoveredNavLink || activeNavLink),
       { passive: true }
     );
+
+    window.addEventListener("load", () => {
+      if (!hoveredNavLink && activeNavLink) {
+        moveNavIndicator(activeNavLink);
+      }
+    });
   }
 
   // Trigger initial scrollspy + nav indicator sync now that syncNavIndicator is defined
   updateScrollUI();
+  if (!spyTargets.length && activeNavLink) {
+    moveNavIndicator(activeNavLink);
+  }
 
   // 8b. Release hero entrance animation layers after completion so mix-blend-mode never isolates on mobile
   const heroSection = document.getElementById("top");
