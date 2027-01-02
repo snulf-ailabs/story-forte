@@ -3929,9 +3929,16 @@ section {
   max-width: 1140px;
 }
 
-/* Slide 1: Cover Showcase (Frameless on Obsidian Canvas) */
+/* Slide 1: Centered Frameless Editorial Cover Hero */
 .abt-cover-card {
-  padding: clamp(10px, 1.6vw, 20px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(22px, 3.2vw, 44px) 0 clamp(12px, 1.8vw, 22px);
   border-radius: 0;
   background: transparent;
   backdrop-filter: none;
@@ -3939,23 +3946,25 @@ section {
   box-shadow: none;
 }
 
-.abt-cover-card .wwd-poster-frame {
-  padding: 0;
-  background: transparent;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+.abt-cover-card .wwd-hero-copy {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  gap: clamp(18px, 2.2vw, 24px);
 }
 
 .abt-top-meta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: var(--radius-pill);
   background: rgba(244, 200, 106, 0.08);
   border: 1px solid rgba(244, 200, 106, 0.28);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-bright);
 }
@@ -3966,9 +3975,12 @@ section {
 }
 
 .abt-cover-pre {
-  font-size: clamp(16.5px, 1.6vw, 20px);
-  line-height: 1.5;
+  font-size: clamp(17px, 1.75vw, 21px);
+  line-height: 1.54;
   color: rgba(255, 250, 240, 0.86);
+  text-align: center;
+  max-width: 38ch;
+  text-wrap: balance;
 }
 
 .abt-cover-pre strong {
@@ -3979,17 +3991,20 @@ section {
 .abt-cover-lockup {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
 }
 
 .abt-big-title {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(46px, 6vw, 82px);
+  font-size: clamp(54px, 6.8vw, 94px);
   font-weight: 800;
-  line-height: 0.94;
+  line-height: 0.93;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   color: #ffffff;
@@ -4006,15 +4021,17 @@ section {
 .abt-tilt-pill {
   display: inline-flex;
   align-items: center;
-  padding: 8px 18px;
+  justify-content: center;
+  margin-top: -2px;
+  padding: 9px 22px;
   border-radius: 12px;
   background: linear-gradient(180deg, #fae09e 0%, #f4c86a 56%, #d9a443 100%);
   color: #090704;
-  font-size: clamp(14px, 1.45vw, 18px);
+  font-size: clamp(14.5px, 1.55vw, 19px);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.1;
-  transform: rotate(-2.5deg);
+  transform: rotate(-2deg);
   box-shadow: 0 12px 28px rgba(244, 200, 106, 0.28), 0 8px 18px rgba(0, 0, 0, 0.5);
 }
 
@@ -6050,28 +6067,29 @@ footer {
   }
 
   .abt-cover-card.wwd-hero-card {
-    padding: 4px 0 0;
+    padding: 16px 0 6px;
     border-radius: 0;
-    gap: 24px;
+    gap: 18px;
   }
 
   .abt-top-meta {
-    font-size: 10.5px;
-    padding: 4px 12px;
+    font-size: 11px;
+    padding: 5px 13px;
     gap: 8px;
   }
 
   .abt-cover-pre {
-    font-size: 15px;
+    font-size: 15.5px;
+    line-height: 1.56;
   }
 
   .abt-big-title {
-    font-size: clamp(40px, 12vw, 56px);
+    font-size: clamp(44px, 12.8vw, 62px);
   }
 
   .abt-tilt-pill {
-    font-size: 13.5px;
-    padding: 6px 14px;
+    font-size: 14px;
+    padding: 7px 18px;
   }
 
   .abt-row-2 {
