@@ -1458,6 +1458,8 @@ section {
   background:
     radial-gradient(ellipse 46% 42% at 22% 68%, rgba(214, 162, 68, 0.14) 0%, transparent 70%),
     radial-gradient(ellipse 48% 44% at 78% 66%, rgba(244, 200, 106, 0.18) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
 .client-success .wrap {
@@ -1648,21 +1650,9 @@ section {
   }
 }
 
-/* Subtle Luminous Hairline Divider between Client Success Stories */
-.cs-divider {
-  width: min(76%, 720px);
-  height: 1px;
-  margin: clamp(54px, 6.5vw, 88px) auto;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(244, 200, 106, 0.34) 50%,
-    transparent 100%
-  );
-}
-
 /* Client Success Story 2: Willy Tan (Exact Client_Success_2.jpg Layout) */
 .cs-willy {
+  margin-top: clamp(64px, 7.5vw, 104px);
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
@@ -2739,16 +2729,17 @@ section {
   padding-bottom: clamp(56px, 6vw, 88px);
 }
 
-/* Warm Molten-Gold Ambient Blooms Behind the Frosted Package Cards */
+/* Warm Subtle Gold Ambient Blooms Behind the Frosted Package Cards */
 .wtp-ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 30% 28% at 24% 34%, rgba(244, 196, 94, 0.24) 0%, rgba(196, 144, 52, 0.08) 46%, transparent 74%),
-    radial-gradient(ellipse 34% 32% at 68% 82%, rgba(244, 196, 94, 0.22) 0%, rgba(186, 134, 48, 0.08) 48%, transparent 75%),
-    radial-gradient(ellipse 36% 34% at 88% 86%, rgba(232, 180, 78, 0.26) 0%, rgba(164, 118, 42, 0.09) 46%, transparent 74%),
-    radial-gradient(ellipse 26% 26% at 96% 18%, rgba(244, 200, 106, 0.18) 0%, transparent 72%);
+    radial-gradient(ellipse 34% 30% at 24% 38%, rgba(244, 196, 94, 0.14) 0%, rgba(196, 144, 52, 0.045) 48%, transparent 74%),
+    radial-gradient(ellipse 36% 32% at 72% 68%, rgba(244, 196, 94, 0.13) 0%, rgba(186, 134, 48, 0.04) 50%, transparent 75%),
+    radial-gradient(ellipse 30% 28% at 92% 32%, rgba(244, 200, 106, 0.10) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
 .wtp-section .wrap {
@@ -3028,9 +3019,11 @@ section {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 40% 48% at 6% 18%, rgba(232, 180, 74, 0.22) 0%, rgba(164, 118, 40, 0.07) 44%, transparent 74%),
-    radial-gradient(ellipse 38% 42% at 88% 24%, rgba(244, 200, 106, 0.20) 0%, rgba(186, 134, 48, 0.06) 46%, transparent 74%),
-    radial-gradient(ellipse 36% 34% at 82% 84%, rgba(214, 162, 68, 0.14) 0%, transparent 72%);
+    radial-gradient(ellipse 46% 42% at 14% 42%, rgba(232, 180, 74, 0.095) 0%, rgba(164, 118, 40, 0.035) 50%, transparent 78%),
+    radial-gradient(ellipse 44% 40% at 84% 46%, rgba(244, 200, 106, 0.085) 0%, rgba(186, 134, 48, 0.03) 52%, transparent 78%),
+    radial-gradient(ellipse 38% 34% at 76% 72%, rgba(214, 162, 68, 0.06) 0%, transparent 74%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 
 .fpriska-section .wrap {
@@ -3041,18 +3034,38 @@ section {
 .fpriska-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.86fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "head media"
+    "cards media";
   align-items: center;
   column-gap: clamp(28px, 3.6vw, 54px);
 }
 
-.fpriska-left {
+.fpriska-left,
+.fpriska-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
 }
 
-.fpriska-left .forte-brand-row {
+.fpriska-header {
+  grid-area: head;
+  align-self: end;
+}
+
+.fpriska-grid > .fpriska-cards {
+  grid-area: cards;
+  align-self: start;
+}
+
+.fpriska-grid > .fpriska-media {
+  grid-area: media;
+}
+
+.fpriska-left .forte-brand-row,
+.fpriska-header .forte-brand-row {
   margin-bottom: clamp(20px, 2.6vw, 32px);
 }
 
@@ -3215,19 +3228,6 @@ section {
   background: linear-gradient(180deg, transparent 0%, rgba(5, 4, 3, 0.88) 72%, #050403 100%);
 }
 
-/* Luminous Hairline Divider Connecting Both Founders */
-.founders-bio-divider {
-  width: min(72%, 720px);
-  height: 1px;
-  margin: 0 auto;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(244, 200, 106, 0.34) 50%,
-    transparent 100%
-  );
-}
-
 /* ==========================================================================
    Section 5.7: Founder — Eric W. Tjokrorahardjo (Exact Mirror Layout)
    ========================================================================== */
@@ -3243,9 +3243,11 @@ section {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 40% 44% at 78% 12%, rgba(232, 180, 74, 0.16) 0%, rgba(164, 118, 40, 0.06) 44%, transparent 74%),
-    radial-gradient(ellipse 42% 38% at 62% 84%, rgba(214, 162, 68, 0.18) 0%, rgba(146, 104, 34, 0.06) 48%, transparent 74%),
-    radial-gradient(ellipse 36% 36% at 22% 72%, rgba(244, 200, 106, 0.14) 0%, transparent 72%);
+    radial-gradient(ellipse 44% 40% at 78% 36%, rgba(232, 180, 74, 0.095) 0%, rgba(164, 118, 40, 0.035) 50%, transparent 78%),
+    radial-gradient(ellipse 42% 38% at 62% 72%, rgba(214, 162, 68, 0.09) 0%, rgba(146, 104, 34, 0.03) 52%, transparent 78%),
+    radial-gradient(ellipse 38% 36% at 24% 58%, rgba(244, 200, 106, 0.085) 0%, transparent 76%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 
 .feric-section .wrap {
@@ -3256,12 +3258,27 @@ section {
 .feric-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.18fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "media head"
+    "media cards";
   align-items: center;
   column-gap: clamp(28px, 3.6vw, 54px);
 }
 
 .feric-media {
+  grid-area: media;
   justify-self: start;
+}
+
+.feric-header {
+  grid-area: head;
+  align-self: end;
+}
+
+.feric-cards {
+  grid-area: cards;
+  align-self: start;
 }
 
 .feric-headline {
@@ -3713,20 +3730,18 @@ footer {
   .fpriska-grid,
   .feric-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "head"
+      "cards"
+      "media";
     row-gap: 36px;
     max-width: 640px;
     margin-inline: auto;
   }
 
-  .feric-media {
-    order: 2;
-  }
-
-  .feric-right {
-    order: 1;
-  }
-
-  .fpriska-left {
+  .fpriska-left,
+  .fpriska-header {
     align-items: center;
     text-align: center;
   }
@@ -3734,6 +3749,7 @@ footer {
   .fpriska-headline,
   .feric-headline {
     align-items: center;
+    margin-bottom: 0;
   }
 
   .fpriska-card {
@@ -3801,7 +3817,7 @@ footer {
   }
 
   .hero {
-    padding-top: clamp(32px, 6.5vw, 48px);
+    padding-top: clamp(24px, 5.5vw, 36px);
     padding-bottom: clamp(56px, 9vw, 76px);
   }
 
@@ -3811,6 +3827,8 @@ footer {
   }
 
   .hero-copy {
+    order: 3;
+    margin-top: 40px;
     align-items: flex-start;
     text-align: left;
     max-width: 100%;
@@ -3904,13 +3922,14 @@ footer {
     display: none;
   }
 
-  /* Mobile Founders Showcase (Centered Kicker + Flush HD Portrait atop 2x2 Metrics) */
+  /* Mobile Founders Showcase (Centered Kicker + Flush HD Portrait atop 2x2 Metrics — above headline) */
   .hero-founders {
+    order: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    margin-top: 44px;
+    margin-top: 0;
     padding-top: 0;
   }
 
@@ -3960,6 +3979,7 @@ footer {
   }
 
   .hero-stats {
+    order: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 0;
     padding: 28px 24px 30px;
@@ -4056,11 +4076,8 @@ footer {
     transform: rotate(90deg);
   }
 
-  .cs-divider {
-    margin: 44px auto;
-  }
-
   .cs-willy {
+    margin-top: 52px;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 26px;
     justify-items: center;
@@ -4348,22 +4365,27 @@ footer {
   .fpriska-grid,
   .feric-grid {
     row-gap: 26px;
+    grid-template-areas:
+      "head"
+      "media"
+      "cards";
   }
 
-  .fpriska-left .forte-brand-row {
+  .fpriska-left .forte-brand-row,
+  .fpriska-header .forte-brand-row {
     margin-bottom: 18px;
   }
 
   .fpriska-headline {
     font-size: clamp(28px, 7.6vw, 38px);
     gap: 4px;
-    margin-bottom: 22px;
+    margin-bottom: 0;
   }
 
   .feric-headline {
     font-size: clamp(24px, 6.6vw, 33px);
     gap: 4px;
-    margin-bottom: 22px;
+    margin-bottom: 0;
   }
 
   .fpriska-underline {
@@ -4387,6 +4409,11 @@ footer {
 
   .fpriska-card--wide p {
     text-align: left;
+    text-wrap: pretty;
+  }
+
+  .fpriska-card--wide .br-desktop {
+    display: none;
   }
 
   .fpriska-card p {
