@@ -365,10 +365,22 @@
   // Trigger initial scrollspy + nav indicator sync now that syncNavIndicator is defined
   updateScrollUI();
 
-  // 8b. Cursor-Reactive Cinema Spotlight, Depth Parallax & Magnetic CTA (Desktop Fine Pointer)
+  // 8b. Release hero entrance animation layers after completion so mix-blend-mode never isolates on mobile
   const heroSection = document.getElementById("top");
   const heroFounders = heroSection ? heroSection.querySelector(".hero-founders") : null;
   const heroStats = document.getElementById("hero-stats");
+
+  if (heroSection) {
+    heroSection.querySelectorAll(".hero-enter").forEach((el) => {
+      el.addEventListener(
+        "animationend",
+        () => {
+          el.classList.remove("hero-enter");
+        },
+        { once: true }
+      );
+    });
+  }
 
   if (finePointer && heroSection) {
     let targetX = 0.66;
